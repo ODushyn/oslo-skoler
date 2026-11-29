@@ -31625,7 +31625,7 @@
 "navn": "Mithril Health AS",
 "fulltNavn": "Mithril Health AS",
 "kommunenummer": "0301",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -38395,6 +38395,16 @@
 "navn": "Tg Trening & Coaching AS",
 "fulltNavn": "Tg Trening & Coaching AS",
 "kommunenummer": "3437",
+"aktiv": true,
+"grunnskole": false,
+"privat": true,
+"offentlig": false
+},
+{
+"orgnr": "938947163",
+"navn": "Skauen Coaching AS",
+"fulltNavn": "Skauen Coaching AS",
+"kommunenummer": "4014",
 "aktiv": true,
 "grunnskole": false,
 "privat": true,
