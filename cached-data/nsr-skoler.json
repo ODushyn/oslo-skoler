@@ -33935,7 +33935,7 @@
 "navn": "Rop Coaching AS",
 "fulltNavn": "Rop Coaching AS",
 "kommunenummer": "3201",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -38405,6 +38405,16 @@
 "navn": "Skauen Coaching AS",
 "fulltNavn": "Skauen Coaching AS",
 "kommunenummer": "4014",
+"aktiv": true,
+"grunnskole": false,
+"privat": true,
+"offentlig": false
+},
+{
+"orgnr": "938954097",
+"navn": "Den Nye Santana Kickboxing K1 Club AS",
+"fulltNavn": "Den Nye Santana Kickboxing K1 Club AS",
+"kommunenummer": "3222",
 "aktiv": true,
 "grunnskole": false,
 "privat": true,
