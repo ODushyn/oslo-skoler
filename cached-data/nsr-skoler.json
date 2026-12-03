@@ -15345,7 +15345,7 @@
 "navn": "Hefa AS",
 "fulltNavn": "Hefa AS",
 "kommunenummer": "4626",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -21662,8 +21662,8 @@
 },
 {
 "orgnr": "921559828",
-"navn": "Elverum kommune - Ydalir skole",
-"fulltNavn": "Elverum kommune - Ydalir skole",
+"navn": "Ydalir skole",
+"fulltNavn": "Ydalir skole",
 "kommunenummer": "3420",
 "aktiv": true,
 "grunnskole": true,
@@ -29385,7 +29385,7 @@
 "navn": "Akademiet fagskole AS",
 "fulltNavn": "Akademiet fagskole AS",
 "kommunenummer": "1508",
-"aktiv": false,
+"aktiv": true,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -29885,7 +29885,7 @@
 "navn": "Zikey AS",
 "fulltNavn": "Zikey AS",
 "kommunenummer": "0301",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -31852,9 +31852,9 @@
 },
 {
 "orgnr": "932196476",
-"navn": "Breathe With Martin AS",
-"fulltNavn": "Breathe With Martin AS",
-"kommunenummer": "3401",
+"navn": "Next Invest AS",
+"fulltNavn": "Next Invest AS",
+"kommunenummer": "1106",
 "aktiv": true,
 "grunnskole": false,
 "privat": true,
@@ -33515,7 +33515,7 @@
 "navn": "Aerial Movements AS",
 "fulltNavn": "Aerial Movements AS",
 "kommunenummer": "0301",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -38415,6 +38415,16 @@
 "navn": "Den Nye Santana Kickboxing K1 Club AS",
 "fulltNavn": "Den Nye Santana Kickboxing K1 Club AS",
 "kommunenummer": "3222",
+"aktiv": true,
+"grunnskole": false,
+"privat": true,
+"offentlig": false
+},
+{
+"orgnr": "938962758",
+"navn": "Kraftlab AS",
+"fulltNavn": "Kraftlab AS",
+"kommunenummer": "4601",
 "aktiv": true,
 "grunnskole": false,
 "privat": true,
@@ -46035,7 +46045,7 @@
 "navn": "Voksenopplæring Birkelid",
 "fulltNavn": "Voksenopplæring Birkelid",
 "kommunenummer": "4204",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": false,
 "offentlig": true
@@ -53835,7 +53845,7 @@
 "navn": "Åsane skole",
 "fulltNavn": "Åsane skole",
 "kommunenummer": "4204",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": true,
 "privat": false,
 "offentlig": true
@@ -67835,7 +67845,7 @@
 "navn": "Mosvik skole",
 "fulltNavn": "Mosvik skole",
 "kommunenummer": "5053",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": true,
 "privat": false,
 "offentlig": true
@@ -76675,7 +76685,7 @@
 "navn": "Kristiansand kommune Kvalifiseringstjenesten",
 "fulltNavn": "Kristiansand kommune Kvalifiseringstjenesten",
 "kommunenummer": "4204",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": false,
 "offentlig": true
@@ -105382,8 +105392,8 @@
 },
 {
 "orgnr": "U90099006",
-"navn": "Costa Blanca Undervisning - Albir",
-"fulltNavn": "Costa Blanca Undervisning - Albir",
+"navn": "Den norske skolen Albir",
+"fulltNavn": "Den norske skolen Albir",
 "kommunenummer": "2599",
 "aktiv": true,
 "grunnskole": true,
@@ -105412,8 +105422,8 @@
 },
 {
 "orgnr": "U90099009",
-"navn": "Den norske skole - Costa Blanca",
-"fulltNavn": "Den norske skole - Costa Blanca",
+"navn": "Den norske skole Costa Blanca",
+"fulltNavn": "Den norske skole Costa Blanca",
 "kommunenummer": "2599",
 "aktiv": true,
 "grunnskole": true,
@@ -105492,8 +105502,8 @@
 },
 {
 "orgnr": "U90099017",
-"navn": "Den norske skole - Gran Canaria",
-"fulltNavn": "Den norske skole - Gran Canaria",
+"navn": "Den norske skole Gran Canaria",
+"fulltNavn": "Den norske skole Gran Canaria",
 "kommunenummer": "2599",
 "aktiv": true,
 "grunnskole": true,
@@ -105506,16 +105516,6 @@
 "fulltNavn": "Den norske skolen i Douentza Mali",
 "kommunenummer": "2599",
 "aktiv": false,
-"grunnskole": false,
-"privat": true,
-"offentlig": false
-},
-{
-"orgnr": "U90099020",
-"navn": "Den Norske Skolen i Brussel",
-"fulltNavn": "Den Norske Skolen i Brussel",
-"kommunenummer": "2599",
-"aktiv": true,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
