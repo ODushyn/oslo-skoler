@@ -34685,7 +34685,7 @@
 "navn": "Privatistgymnaset AS",
 "fulltNavn": "Privatistgymnaset AS",
 "kommunenummer": "5058",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -38425,6 +38425,16 @@
 "navn": "Kraftlab AS",
 "fulltNavn": "Kraftlab AS",
 "kommunenummer": "4601",
+"aktiv": true,
+"grunnskole": false,
+"privat": true,
+"offentlig": false
+},
+{
+"orgnr": "938972702",
+"navn": "Pa Group AS",
+"fulltNavn": "Pa Group AS",
+"kommunenummer": "3301",
 "aktiv": true,
 "grunnskole": false,
 "privat": true,
