@@ -28105,7 +28105,7 @@
 "navn": "Fjellhylle AS",
 "fulltNavn": "Fjellhylle AS",
 "kommunenummer": "0301",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
