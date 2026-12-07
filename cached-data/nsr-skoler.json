@@ -28245,7 +28245,7 @@
 "navn": "Naeid AS",
 "fulltNavn": "Naeid AS",
 "kommunenummer": "5007",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -37371,6 +37371,16 @@
 "offentlig": false
 },
 {
+"orgnr": "937683634",
+"navn": "Moves To Freedom AS",
+"fulltNavn": "Moves To Freedom AS",
+"kommunenummer": "5501",
+"aktiv": true,
+"grunnskole": false,
+"privat": true,
+"offentlig": false
+},
+{
 "orgnr": "937692544",
 "navn": "Kirkenes Performance Center AS",
 "fulltNavn": "Kirkenes Performance Center AS",
@@ -38435,6 +38445,26 @@
 "navn": "Pa Group AS",
 "fulltNavn": "Pa Group AS",
 "kommunenummer": "3301",
+"aktiv": true,
+"grunnskole": false,
+"privat": true,
+"offentlig": false
+},
+{
+"orgnr": "938992045",
+"navn": "Ptjenny AS",
+"fulltNavn": "Ptjenny AS",
+"kommunenummer": "3911",
+"aktiv": true,
+"grunnskole": false,
+"privat": true,
+"offentlig": false
+},
+{
+"orgnr": "938992614",
+"navn": "Sculpted Aesthetics AS",
+"fulltNavn": "Sculpted Aesthetics AS",
+"kommunenummer": "0301",
 "aktiv": true,
 "grunnskole": false,
 "privat": true,
@@ -99454,7 +99484,7 @@
 "orgnr": "993561460",
 "navn": "Høyskolen for Ledelse og Teologi",
 "fulltNavn": "Høyskolen for Ledelse og Teologi",
-"kommunenummer": "3201",
+"kommunenummer": "0301",
 "aktiv": true,
 "grunnskole": false,
 "privat": true,
@@ -101055,7 +101085,7 @@
 "navn": "Carun AS",
 "fulltNavn": "Carun AS",
 "kommunenummer": "3107",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
