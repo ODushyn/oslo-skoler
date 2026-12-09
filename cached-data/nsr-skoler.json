@@ -15735,7 +15735,7 @@
 "navn": "M Consulting AS",
 "fulltNavn": "M Consulting AS",
 "kommunenummer": "3218",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -80346,7 +80346,7 @@
 "fulltNavn": "Lyngdal kommune voksenopplæring",
 "kommunenummer": "4225",
 "aktiv": true,
-"grunnskole": true,
+"grunnskole": false,
 "privat": false,
 "offentlig": true
 },
