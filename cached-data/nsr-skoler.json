@@ -375,7 +375,7 @@
 "navn": "Medisinsk Yoga Øst AS",
 "fulltNavn": "Medisinsk Yoga Øst AS",
 "kommunenummer": "0301",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -38465,6 +38465,16 @@
 "navn": "Sculpted Aesthetics AS",
 "fulltNavn": "Sculpted Aesthetics AS",
 "kommunenummer": "0301",
+"aktiv": true,
+"grunnskole": false,
+"privat": true,
+"offentlig": false
+},
+{
+"orgnr": "939011390",
+"navn": "Ø Journeys",
+"fulltNavn": "Ø Journeys",
+"kommunenummer": "4204",
 "aktiv": true,
 "grunnskole": false,
 "privat": true,
