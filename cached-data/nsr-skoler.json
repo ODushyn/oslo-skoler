@@ -2751,6 +2751,16 @@
 "offentlig": false
 },
 {
+"orgnr": "839025262",
+"navn": "Vennelsa kommune Elvebredden - Alternativ Opplæringsarena",
+"fulltNavn": "Vennelsa kommune Elvebredden - Alternativ Opplæringsarena",
+"kommunenummer": "4223",
+"aktiv": true,
+"grunnskole": false,
+"privat": false,
+"offentlig": true
+},
+{
 "orgnr": "871817162",
 "navn": "Stiftelsen Risøy folkehøyskole",
 "fulltNavn": "Stiftelsen Risøy folkehøyskole",
