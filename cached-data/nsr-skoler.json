@@ -12045,7 +12045,7 @@
 "navn": "Trondheim Pole Studio",
 "fulltNavn": "Trondheim Pole Studio",
 "kommunenummer": "5001",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -21221,6 +21221,16 @@
 "offentlig": false
 },
 {
+"orgnr": "921147147",
+"navn": "Haakenstad Physiology AS",
+"fulltNavn": "Haakenstad Physiology AS",
+"kommunenummer": "3207",
+"aktiv": true,
+"grunnskole": false,
+"privat": true,
+"offentlig": false
+},
+{
 "orgnr": "921148739",
 "navn": "Heede",
 "fulltNavn": "Heede",
@@ -24425,7 +24435,7 @@
 "navn": "Nærvær AS",
 "fulltNavn": "Nærvær AS",
 "kommunenummer": "0301",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -34165,7 +34175,7 @@
 "navn": "Active Freedom AS",
 "fulltNavn": "Active Freedom AS",
 "kommunenummer": "1108",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -38346,7 +38356,7 @@
 "fulltNavn": "Escuela Noruega De Rojales Fundacion De La Comujnitat Valenciana",
 "kommunenummer": "2599",
 "aktiv": true,
-"grunnskole": false,
+"grunnskole": true,
 "privat": true,
 "offentlig": false
 },
@@ -38485,6 +38495,16 @@
 "navn": "Ø Journeys",
 "fulltNavn": "Ø Journeys",
 "kommunenummer": "4204",
+"aktiv": true,
+"grunnskole": false,
+"privat": true,
+"offentlig": false
+},
+{
+"orgnr": "939027580",
+"navn": "House Of Balance AS",
+"fulltNavn": "House Of Balance AS",
+"kommunenummer": "0301",
 "aktiv": true,
 "grunnskole": false,
 "privat": true,
@@ -41405,7 +41425,7 @@
 "navn": "Rogaland kranskole",
 "fulltNavn": "Rogaland kranskole",
 "kommunenummer": "1122",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
