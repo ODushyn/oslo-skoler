@@ -1570,7 +1570,7 @@ const Finder = (() => {
 
     // «Snitt 54,7 ↑» on a background in the result's colour (Figma 178:12363); «Snitt – ?» with a dashed border
     // when there are no results. The arrow says over or under the national average, also for screen readers.
-    const SCORE_BANDS = [[55, 'very-high'], [49.31, 'high'], [45, 'low']];
+    const SCORE_BANDS = [[55, 'very-high'], [49.26, 'high'], [45, 'low']];
     const scoreBand = avg => (avg === null || avg === undefined ? 'none' : (SCORE_BANDS.find(([min]) => avg >= min) || [0, 'very-low'])[1]);
     function snittBadge(avg, label = t('Snitt')) {
         const band = scoreBand(avg);
@@ -1581,7 +1581,7 @@ const Finder = (() => {
 
     // ↑ or ↓ after Trivsel and Mobbing: over or under the national average, compared at the shown precision
     // (one decimal), in the text colour like the arrow on «Snitt».
-    // Trivsel has no national value in the list data: 4,1 on both 7. and 10. trinn in 2025-26 (Udir).
+    // Trivsel has no national value in the list data: 4,1 on both 7. and 10. trinn in 2025-26 and 2026-27 (Udir).
     const TRIVSEL_NATIONAL = 4.1;
     function trendArrow(value, national) {
         if (value === null || value === undefined || national === null || national === undefined) return '';

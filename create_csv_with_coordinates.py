@@ -1,8 +1,8 @@
 import csv
-import time
-from geo import get_geo_coordinates
 import argparse
 import os
+
+import school_locations
 
 
 def detect_encoding_and_delimiter(file_path):
@@ -58,7 +58,7 @@ def process_national_test_results(input_file, output_file):
     Process the national test results CSV to extract relevant columns for schools.
 
     This function filters out aggregated rows (e.g., "Alle skoler") and selects
-    only the columns needed for analysis, and adds geocoded coordinates.
+    only the columns needed for analysis, and adds each school's position by organisation number.
 
     Expected input CSV columns (based on provided example):
     - EnhetNavn: School name
@@ -83,9 +83,17 @@ def process_national_test_results(input_file, output_file):
 
         # Find columns that match the pattern (ignoring year prefix)
         fieldnames = reader.fieldnames
-        english_col = [col for col in fieldnames if 'Engelsk.5. årstrinn.Alle eierformer.Alle kjønn.Skalapoeng' in col][0]
-        reading_col = [col for col in fieldnames if 'Lesing.5. årstrinn.Alle eierformer.Alle kjønn.Skalapoeng' in col][0]
-        math_col = [col for col in fieldnames if 'Regning.5. årstrinn.Alle eierformer.Alle kjønn.Skalapoeng' in col][0]
+        # "<year>.Engelsk.5. årstrinn.Alle eierformer.Alle kjønn.Skalapoeng", or 8. årstrinn for ungdomstrinn
+        def score_column(subject):
+            return next(col for col in fieldnames
+                        if f'.{subject}.' in col and col.endswith('.Alle eierformer.Alle kjønn.Skalapoeng'))
+        english_col = score_column('Engelsk')
+        reading_col = score_column('Lesing')
+        math_col = score_column('Regning')
+
+        # Positions by organisation number from open, official sources (school_locations.py), the same
+        # create_map.py uses. Schools without one get 0,0 and are left out of the map.
+        positions = school_locations.load_cache()
 
         # Process rows
         output_data = []
@@ -101,22 +109,12 @@ def process_national_test_results(input_file, output_file):
             # Get municipality for geocoding
             municipality = row.get('Kommune', 'Oslo').strip()
 
-            # Build address for geocoding
-            address = f"{school_name}, {municipality}, Norway"
-            print(f"Processing {idx}: {address}")
-
-            lat = 0
-            lng = 0
-
-            location = get_geo_coordinates(address)
-            if location:
-                lat = location.latitude
-                lng = location.longitude
+            position = positions.get((row.get('Organisasjonsnummer') or '').strip())
+            if position:
+                lat, lng = position['lat'], position['lng']
             else:
-                skipped.append(school_name)
-                print(f"  WARNING: Could not geocode {school_name}")
-
-            time.sleep(0.1)  # Rate limiting for Nominatim API
+                lat = lng = 0
+                skipped.append(f'{school_name} ({municipality})')
 
             output_data.append({
                 'EnhetNavn': school_name,

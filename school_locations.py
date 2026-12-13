@@ -112,6 +112,8 @@ def _fallback_position(orgnr, name, kommune):
 
 
 def refresh_cache(path=CACHE_FILE):
+    # When no source answers for a school now (Nominatim may refuse for a while), its earlier position is kept
+    previous = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
     positions = _geonorge_positions()
     print(f"  Geonorge Grunnskoler: {len(positions)} schools with position")
 
@@ -123,6 +125,8 @@ def refresh_cache(path=CACHE_FILE):
         position = _fallback_position(orgnr, name, kommune)
         if position:
             positions[orgnr] = position
+        elif orgnr in previous:
+            positions[orgnr] = previous[orgnr]
         else:
             not_found.append(f'{name} ({kommune})')
 

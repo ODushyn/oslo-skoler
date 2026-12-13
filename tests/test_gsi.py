@@ -85,5 +85,26 @@ class HistoryForTest(unittest.TestCase):
         self.assertTrue(all(r['kommune'] is None for r in out['rows']))
 
 
+class NewReportsTest(unittest.TestCase):
+    def test_year_name(self):
+        self.assertEqual(gsi.year_name(202510), '2025-26')
+        self.assertEqual(gsi.year_name(201410), '2014-15')
+
+    def test_trinn_columns_from_headers(self):
+        data = {'metadata': {'columns': [
+            [{'name': 'Lærertetthet i ordinær undervisning (gruppestørrelse 2)'}], [{'name': '2025-26'}],
+            [{'name': '5.-7. årstrinn'}, {'name': '1.-4. årstrinn'}, {'name': '8.-10. årstrinn'}]]}}
+        self.assertEqual(gsi._trinn_columns(data), ['5-7', '1-4', '8-10'])
+
+    def test_keeps_years_no_report_has(self):
+        result = {'national': {'elever': {'2025-26': 2}}, 'kommunes': {}, 'schools': {'111': {'elever': {'2025-26': 9}}}}
+        previous = {'national': {'elever': {'2020-21': 1, '2025-26': 3}}, 'kommunes': {'Oslo': {'elever': {'2020-21': 5}}},
+                    'schools': {'111': {'elever': {'2020-21': 7, '2025-26': 8}}}}
+        gsi._keep_missing_years(result, previous)
+        self.assertEqual(result['national']['elever'], {'2025-26': 2, '2020-21': 1})
+        self.assertEqual(result['kommunes']['Oslo']['elever'], {'2020-21': 5})
+        self.assertEqual(result['schools']['111']['elever'], {'2025-26': 9, '2020-21': 7})
+
+
 if __name__ == '__main__':
     unittest.main()

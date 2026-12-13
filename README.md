@@ -18,8 +18,8 @@ To give parents, students, and anyone interested a clear, geographic overview of
 - **Two school types** displayed: barneskole (5. trinn) and ungdomsskole
 - **Colour scale** based on the official national average (50 ± 10):
   - 🔴 **Red** `< 45` — significantly below national average
-  - 🟠 **Orange** `45–49.31` — below the average of the schools (49.31)
-  - 🟢 **Light green** `49.31–55` — above the average of the schools
+  - 🟠 **Orange** `45–49.26` — below the average of the schools (49.26)
+  - 🟢 **Light green** `49.26–55` — above the average of the schools
   - 🟢 **Dark green** `≥ 55` — significantly above national average
   - ⚪ **Grey** — no data available
 - **School popup** showing current-year scores (Engelsk, Lesing, Regning) plus a year-by-year history table
@@ -70,7 +70,7 @@ A school that has both levels (1–10) appears in both UDIR exports and gets one
 ### Trivsel and School Photos
 
 - **Trivsel** comes from Elevundersøkelsen via Udir's statistikkbank API (table 148, NLOD): the average answer to "Trives du på skolen?" (1–5), 7. trinn for barneskole and 10. trinn for ungdomsskole, matched by organisation number. Cached in `cached-data/trivsel.json`; refresh with `python elevundersokelsen.py --refresh`.
-- **Lærertetthet, pupil numbers and forsterket opplæring i norsk** come from GSI via Udir's statistics portal (reports «Lærertetthet» and «Elever og skoler», open without login, NLOD), every school year since 2014–15, for each school, its kommune and the country. Cached in `cached-data/gsi.json`; refresh with `python gsi.py --refresh` (new numbers come in December).
+- **Lærertetthet, pupil numbers and forsterket opplæring i norsk** come from GSI via Udir's statistics portal (open without login, NLOD): since 2021–22 from the table «GSI_GSK» Udir moved GSI to in 2026, the years before from the old table «GSI»; every school year since 2014–15, for each school, its kommune and the country. Cached in `cached-data/gsi.json`; refresh with `python gsi.py --refresh` (new numbers come in December).
 - **Målform** (bokmål or nynorsk, for the filter) comes from Nasjonalt skoleregister, one school at a time (`data-nsr.udir.no/v4/enhet/<orgnr>`, NLOD), since the list of all units does not have it. Cached in `cached-data/maalform.json`; `python maalform.py` asks only for schools not in the cache yet, `--refresh` asks again for all.
 - **Photos** come from Wikimedia Commons, found via Wikidata (schools with organisation number and image). Each photo is shown with author, licence and a link to the file. Cached in `cached-data/school-photos.json`; refresh with `python photos.py --refresh`.
 - **Flere bilder (more photos, approved by hand).** `python photo_search.py` searches Commons by the school's name for schools with fewer than eight photos. A file is kept only when its title has the school's whole name, the kommune is named in the title, description or categories, it is a photo (not a map, logo or plan) and its licence is known. Results are cached in `cached-data/photo-candidates.json` (a new run only searches schools not searched yet; `--refresh` searches all again). Nothing from the search is shown on the site until a person approves it: with `python3 dev_server.py` running, open http://localhost:8000/review/bilder.html (written by `python photo_search.py --review`; the `review/` folder is git-ignored and never published), press «Godkjenn» or «Avvis» on each photo, and the choice is saved at once in `cached-data/photo-review.json`. Then run `python school_details.py`, which adds the approved photos after the school's own (up to eight).
@@ -98,12 +98,14 @@ the share of pupils who say they were bullied two or three times a month or more
 A GitHub Actions workflow runs `python update_data.py` every night (03:17 UTC) and can be started by hand
 with "Run workflow". It checks the sources whose numbers can change during the year:
 
-- **Elevundersøkelsen** (Udir's statistics API): the tables are downloaded again only when Udir's
-  `OppdatertDatoTid` for table 148 or 150 is newer than at the last check.
+- **Elevundersøkelsen** (Udir's statistics API): the tables are downloaded again only when Udir's newest
+  published update of table 148 or 150 (`PubliseresDatoTid`, once it has passed) is newer than at the last check.
+- **GSI**: downloaded again (`gsi.py --refresh`) when Udir's lærertetthet report lists a school year the
+  cache does not have yet (new numbers each December).
 - **Nasjonalt skoleregister**: downloaded every night (`nsr.py --refresh`).
 
 When a source has changed, it runs `create_map.py`, `school_details.py` and `site_pages.py`.
-Not checked nightly, and refreshed by hand: GSI (`python gsi.py --refresh`, new numbers each December),
+Not checked nightly, and refreshed by hand: nasjonale prøver (see «Adding a New School Year»),
 skolekretser (`python skolekretser.py`, which fetches Oslo's from PBE) and Oslo's feeder list
 (`python ungdomsskole_oslo.py --refresh`). Run `create_map.py`, `school_details.py` and `site_pages.py` after them. The workflow
 commits the changed data and pages, and GitHub Pages publishes them. `static/js/data-status.json` holds the day the sources were last checked
@@ -462,6 +464,7 @@ Opens the site on http://localhost:8000. Unlike `python3 -m http.server`, it tel
 
 ```
 oslo-skoler/
+├── nasjonale_prover.py     # Downloads nasjonale prøver from Udir as CSV (run each year)
 ├── import_exam_result.py   # ⭐ Annual import of nasjonale prøver (run each year)
 ├── create_map.py           # Builds static/js/school-data.json
 ├── school_details.py       # One detail file per school: static/data/skoler/<orgnr>.json
@@ -502,13 +505,23 @@ Run `python3 dev_server.py` and open http://localhost:8000. Opening `index.html`
 
 ### Adding a New School Year
 
-When UDIR publishes new data (typically February–March each year):
+Udir publishes the results of the autumn tests in November (2026-27: 12 November 2026).
 
-**1. Download the two CSV exports from Udir's statistikkbank**
-- Nasjonale prøver → 5. trinn → export as CSV → save to `source-data/`
-- Nasjonale prøver → ungdomstrinn → export as CSV → save to `source-data/`
+**1. Get the two CSV files**
 
-File names follow the pattern: `YYYY-YY_YYYYMMDD-HHMM_Nasjonale_proever_5._trinn.csv`
+`nasjonale_prover.py` downloads them from Udir's statistics portal (open API, NLOD) in the format of the
+statistikkbank export and saves them to `source-data/`:
+
+```bash
+python nasjonale_prover.py --years     # which school years Udir has published
+python nasjonale_prover.py 2026-27     # writes the two files and prints the import command
+```
+
+Exporting by hand from Udir's statistikkbank still works (Nasjonale prøver → 5. trinn and → ungdomstrinn →
+export as CSV → save to `source-data/`). File names follow the pattern:
+`YYYY-YY_YYYYMMDD-HHMM_Nasjonale_proever_5._trinn.csv`
+
+Then refresh the school positions, so new schools get one: `python school_locations.py --refresh`
 
 **2. Run the update script**
 
@@ -520,7 +533,7 @@ python import_exam_result.py 2026-27 \
 
 This single command:
 1. Validates both source files exist
-2. Geocodes new schools (cached schools are instant)
+2. Adds each school's position by organisation number (`cached-data/school-locations.json`)
 3. Writes two files to `processed-data/`
 4. Updates `CURRENT_YEAR` in `create_map.py`
 5. Regenerates `static/js/school-data.json`
