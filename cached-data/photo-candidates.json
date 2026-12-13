@@ -65,10 +65,22 @@
 "searched": "2026-11-17",
 "candidates": []
 },
+"827576212": {
+"name": "Årviksand skole",
+"kommune": "Skjervøy",
+"searched": "2026-12-13",
+"candidates": []
+},
 "827890502": {
 "name": "Stangaland skole",
 "kommune": "Karmøy",
 "searched": "2026-11-17",
+"candidates": []
+},
+"828643762": {
+"name": "Fjordglimt Montessori SA",
+"kommune": "Leirfjord",
+"searched": "2026-12-13",
 "candidates": []
 },
 "829325942": {
@@ -1258,6 +1270,12 @@
 "searched": "2026-11-17",
 "candidates": []
 },
+"875279882": {
+"name": "Bergsfjord oppvekstsenter avd skole",
+"kommune": "Loppa",
+"searched": "2026-12-13",
+"candidates": []
+},
 "875279912": {
 "name": "Fjordtun skole",
 "kommune": "Hammerfest - Hámmerfeasta",
@@ -1677,6 +1695,12 @@
 "searched": "2026-11-17",
 "candidates": []
 },
+"876637022": {
+"name": "Forsterket Skoletilbud avd Sofiemyråsen",
+"kommune": "Nordre Follo",
+"searched": "2026-12-13",
+"candidates": []
+},
 "876805022": {
 "name": "Skøyenåsen skole",
 "kommune": "Oslo",
@@ -1936,6 +1960,12 @@
 "name": "Berg skole",
 "kommune": "Oslo",
 "searched": "2026-11-17",
+"candidates": []
+},
+"913003284": {
+"name": "Momo waldorfskole AS",
+"kommune": "Trondheim - Tråante",
+"searched": "2026-12-13",
 "candidates": []
 },
 "913261968": {
@@ -2355,6 +2385,12 @@
 "searched": "2026-11-17",
 "candidates": []
 },
+"920292348": {
+"name": "Stiftinga Tuddal montessoriskule",
+"kommune": "Hjartdal",
+"searched": "2026-12-13",
+"candidates": []
+},
 "920312063": {
 "name": "Hurdal steinerskole",
 "kommune": "Hurdal",
@@ -2524,6 +2560,12 @@
 "searched": "2026-11-17",
 "candidates": []
 },
+"924563494": {
+"name": "Stiftelsen Kristiansand International School",
+"kommune": "Kristiansand",
+"searched": "2026-12-13",
+"candidates": []
+},
 "925103446": {
 "name": "Oasen skole Vennesla AS",
 "kommune": "Vennesla",
@@ -2688,6 +2730,12 @@
 "searched": "2026-11-17",
 "candidates": []
 },
+"930575712": {
+"name": "Kongsvik Skoleutvikling",
+"kommune": "Dielddanuorri - Tjeldsund",
+"searched": "2026-12-13",
+"candidates": []
+},
 "930582662": {
 "name": "Åmot Barne og ungdomsskole",
 "kommune": "Åmot",
@@ -2698,6 +2746,12 @@
 "name": "Stiftelsen Den Tysk-Norske skolen i Oslo avd grunnskole og videregående",
 "kommune": "Oslo",
 "searched": "2026-11-17",
+"candidates": []
+},
+"930748137": {
+"name": "Stiftelsen Bodø International School",
+"kommune": "Bodø",
+"searched": "2026-12-13",
 "candidates": []
 },
 "930771899": {
@@ -2722,6 +2776,18 @@
 "name": "Sørreisa ungdomsskole",
 "kommune": "Sørreisa",
 "searched": "2026-11-17",
+"candidates": []
+},
+"931584367": {
+"name": "Forsterket Skoletilbud avd Gjedsjø",
+"kommune": "Nordre Follo",
+"searched": "2026-12-13",
+"candidates": []
+},
+"931584510": {
+"name": "Forsterket Skoletilbud avd Hebekk",
+"kommune": "Nordre Follo",
+"searched": "2026-12-13",
 "candidates": []
 },
 "931816314": {
@@ -2815,6 +2881,18 @@
 "searched": "2026-11-17",
 "candidates": []
 },
+"934760670": {
+"name": "Fjellnær friskule SA",
+"kommune": "Lesja",
+"searched": "2026-12-13",
+"candidates": []
+},
+"934900227": {
+"name": "Austnesfjorden Humanistiske skole AS",
+"kommune": "Vågan",
+"searched": "2026-12-13",
+"candidates": []
+},
 "934905210": {
 "name": "Åsnes barneskole",
 "kommune": "Åsnes",
@@ -2827,6 +2905,12 @@
 "searched": "2026-11-17",
 "candidates": []
 },
+"934972023": {
+"name": "Vindafjord montessoriskule AS",
+"kommune": "Vindafjord",
+"searched": "2026-12-13",
+"candidates": []
+},
 "935206693": {
 "name": "Akademiet ungdomsskole Asker AS",
 "kommune": "Asker",
@@ -2837,6 +2921,48 @@
 "name": "Akademiet ungdomsskole Drammen AS",
 "kommune": "Drammen",
 "searched": "2026-11-17",
+"candidates": []
+},
+"935765749": {
+"name": "Kongsberg steinerskole",
+"kommune": "Kongsberg",
+"searched": "2026-12-13",
+"candidates": []
+},
+"936656897": {
+"name": "Vesterøya skole",
+"kommune": "Sandefjord",
+"searched": "2026-12-13",
+"candidates": []
+},
+"936761275": {
+"name": "Harstad kommune Nordsida skole",
+"kommune": "Harstad - Hárstták",
+"searched": "2026-12-13",
+"candidates": []
+},
+"936911692": {
+"name": "Byskogen ungdomsskole",
+"kommune": "Tønsberg",
+"searched": "2026-12-13",
+"candidates": []
+},
+"937348991": {
+"name": "Marikollen ungdomsskole",
+"kommune": "Bergen",
+"searched": "2026-12-13",
+"candidates": []
+},
+"937967721": {
+"name": "Oasen skole Nordvest",
+"kommune": "Hustadvika",
+"searched": "2026-12-13",
+"candidates": []
+},
+"938257019": {
+"name": "Moltustranda Montessori SA",
+"kommune": "Herøy (Møre og Romsdal)",
+"searched": "2026-12-13",
 "candidates": []
 },
 "971427418": {
@@ -3367,6 +3493,12 @@
 "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0"
 }
 ]
+},
+"973994638": {
+"name": "Sekken oppvekstsenter skole",
+"kommune": "Molde",
+"searched": "2026-12-13",
+"candidates": []
 },
 "973994646": {
 "name": "Bolsøya skole",
@@ -7527,6 +7659,12 @@
 "searched": "2026-11-17",
 "candidates": []
 },
+"974617056": {
+"name": "Nesflaten oppvekstsenter avd skule",
+"kommune": "Suldal",
+"searched": "2026-12-13",
+"candidates": []
+},
 "974617064": {
 "name": "Sand skule avd skule",
 "kommune": "Suldal",
@@ -11103,6 +11241,12 @@
 "searched": "2026-11-17",
 "candidates": []
 },
+"975275345": {
+"name": "Fogn oppvekstsenter Avdeling skule",
+"kommune": "Stavanger",
+"searched": "2026-12-13",
+"candidates": []
+},
 "975275353": {
 "name": "Sjernarøy oppvekstsenter Avdeling skule",
 "kommune": "Stavanger",
@@ -13278,6 +13422,12 @@
 "searched": "2026-11-17",
 "candidates": []
 },
+"975280012": {
+"name": "Gunnarnes skole",
+"kommune": "Måsøy",
+"searched": "2026-12-13",
+"candidates": []
+},
 "975280047": {
 "name": "Honningsvåg skole",
 "kommune": "Nordkapp",
@@ -13312,6 +13462,12 @@
 "name": "Mehamn skole",
 "kommune": "Gamvik",
 "searched": "2026-11-17",
+"candidates": []
+},
+"975280195": {
+"name": "Skjånes skole",
+"kommune": "Gamvik",
+"searched": "2026-12-13",
 "candidates": []
 },
 "975280233": {
@@ -13848,6 +14004,12 @@
 }
 ]
 },
+"975281515": {
+"name": "Åkra skule",
+"kommune": "Kvinnherad",
+"searched": "2026-12-13",
+"candidates": []
+},
 "975281574": {
 "name": "Uskedalen skule",
 "kommune": "Kvinnherad",
@@ -14107,6 +14269,12 @@
 "name": "Tustna barne- og ungdomsskole",
 "kommune": "Aure",
 "searched": "2026-11-17",
+"candidates": []
+},
+"975282295": {
+"name": "Sørburøy skole",
+"kommune": "Frøya",
+"searched": "2026-12-13",
 "candidates": []
 },
 "975282309": {
@@ -17990,6 +18158,12 @@
 "searched": "2026-11-17",
 "candidates": []
 },
+"976822501": {
+"name": "Skansen skole og ressurssenter",
+"kommune": "Lillestrøm",
+"searched": "2026-12-13",
+"candidates": []
+},
 "976824466": {
 "name": "Gimsøy skole",
 "kommune": "Skien",
@@ -19515,6 +19689,12 @@
 "name": "Morellbakken skole",
 "kommune": "Oslo",
 "searched": "2026-11-17",
+"candidates": []
+},
+"998666783": {
+"name": "Signo Grunn- og videregående skole AS",
+"kommune": "Sandefjord",
+"searched": "2026-12-13",
 "candidates": []
 },
 "998670799": {
