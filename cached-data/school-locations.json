@@ -31,7 +31,7 @@
 },
 "816668212": {
 "lat": 58.77827,
-"lng": 5.8355,
+"lng": 5.83551,
 "source": "geonorge-grunnskoler"
 },
 "816691842": {
@@ -46,7 +46,7 @@
 },
 "820332342": {
 "lat": 58.89721,
-"lng": 5.73376,
+"lng": 5.73377,
 "source": "geonorge-grunnskoler"
 },
 "820369572": {
@@ -196,7 +196,7 @@
 },
 "874551422": {
 "lat": 59.00262,
-"lng": 5.62848,
+"lng": 5.62849,
 "source": "geonorge-grunnskoler"
 },
 "874552062": {
@@ -231,7 +231,7 @@
 },
 "874560502": {
 "lat": 70.63203,
-"lng": 29.70618,
+"lng": 29.70616,
 "source": "geonorge-grunnskoler"
 },
 "874563242": {
@@ -536,7 +536,7 @@
 },
 "874738182": {
 "lat": 60.2574,
-"lng": 5.25356,
+"lng": 5.25357,
 "source": "geonorge-grunnskoler"
 },
 "874738212": {
@@ -796,7 +796,7 @@
 },
 "875276042": {
 "lat": 59.41854,
-"lng": 5.28662,
+"lng": 5.28663,
 "source": "geonorge-grunnskoler"
 },
 "875276182": {
@@ -926,7 +926,7 @@
 },
 "875280252": {
 "lat": 70.19775,
-"lng": 28.1665,
+"lng": 28.16649,
 "source": "geonorge-grunnskoler"
 },
 "875280392": {
@@ -960,8 +960,8 @@
 "source": "geonorge-grunnskoler"
 },
 "875281372": {
-"lat": 59.86683,
-"lng": 5.33303,
+"lat": 59.86678,
+"lng": 5.33317,
 "source": "geonorge-grunnskoler"
 },
 "875281712": {
@@ -976,7 +976,7 @@
 },
 "875281992": {
 "lat": 60.19979,
-"lng": 5.61961,
+"lng": 5.61962,
 "source": "geonorge-grunnskoler"
 },
 "875282182": {
@@ -1241,7 +1241,7 @@
 },
 "875299182": {
 "lat": 69.4548,
-"lng": 30.05574,
+"lng": 30.0557,
 "source": "geonorge-grunnskoler"
 },
 "875299352": {
@@ -1315,8 +1315,8 @@
 "source": "geonorge-grunnskoler"
 },
 "876975882": {
-"lat": 63.47184,
-"lng": 10.93113,
+"lat": 63.47186,
+"lng": 10.93137,
 "source": "geonorge-grunnskoler"
 },
 "876976072": {
@@ -1706,7 +1706,7 @@
 },
 "914906725": {
 "lat": 70.0809,
-"lng": 29.74163,
+"lng": 29.7416,
 "source": "geonorge-grunnskoler"
 },
 "914937159": {
@@ -1801,7 +1801,7 @@
 },
 "915686893": {
 "lat": 60.69473,
-"lng": 5.2295,
+"lng": 5.22951,
 "source": "geonorge-grunnskoler"
 },
 "915779328": {
@@ -1855,8 +1855,8 @@
 "source": "geonorge-grunnskoler"
 },
 "916594550": {
-"lat": 63.4292,
-"lng": 10.54327,
+"lat": 63.42918,
+"lng": 10.54321,
 "source": "geonorge-grunnskoler"
 },
 "916677375": {
@@ -1965,8 +1965,8 @@
 "source": "geonorge-grunnskoler"
 },
 "918511377": {
-"lat": 62.87648,
-"lng": 9.83776,
+"lat": 62.87614,
+"lng": 9.8376,
 "source": "geonorge-grunnskoler"
 },
 "918522859": {
@@ -2120,8 +2120,8 @@
 "source": "geonorge-grunnskoler"
 },
 "922148872": {
-"lat": 60.36712,
-"lng": 5.35898,
+"lat": 60.36702,
+"lng": 5.35595,
 "source": "geonorge-grunnskoler"
 },
 "922174636": {
@@ -2146,7 +2146,7 @@
 },
 "922573115": {
 "lat": 69.66882,
-"lng": 29.97087,
+"lng": 29.97083,
 "source": "geonorge-grunnskoler"
 },
 "922758328": {
@@ -2186,7 +2186,7 @@
 },
 "923927085": {
 "lat": 59.77872,
-"lng": 5.485,
+"lng": 5.48501,
 "source": "geonorge-grunnskoler"
 },
 "924466332": {
@@ -2436,7 +2436,7 @@
 },
 "933131165": {
 "lat": 59.66306,
-"lng": 10.63498,
+"lng": 10.63504,
 "source": "geonorge-grunnskoler"
 },
 "933181995": {
@@ -2639,6 +2639,11 @@
 "lng": 5.63595,
 "source": "geonorge-grunnskoler"
 },
+"938890382": {
+"lat": 59.93128,
+"lng": 10.80559,
+"source": "geonorge-grunnskoler"
+},
 "971427418": {
 "lat": 59.19426,
 "lng": 9.63099,
@@ -2711,7 +2716,7 @@
 },
 "973443143": {
 "lat": 62.46194,
-"lng": 6.26629,
+"lng": 6.2663,
 "source": "geonorge-grunnskoler"
 },
 "973448889": {
@@ -3361,12 +3366,12 @@
 },
 "974066769": {
 "lat": 71.06373,
-"lng": 28.24302,
+"lng": 28.24301,
 "source": "geonorge-grunnskoler"
 },
 "974066904": {
 "lat": 70.86111,
-"lng": 29.09195,
+"lng": 29.09192,
 "source": "geonorge-grunnskoler"
 },
 "974068192": {
@@ -4060,8 +4065,8 @@
 "source": "geonorge-grunnskoler"
 },
 "974561840": {
-"lat": 59.60547,
-"lng": 10.40504,
+"lat": 59.60554,
+"lng": 10.40415,
 "source": "geonorge-grunnskoler"
 },
 "974561859": {
@@ -4126,7 +4131,7 @@
 },
 "974563517": {
 "lat": 59.78091,
-"lng": 5.37949,
+"lng": 5.3795,
 "source": "geonorge-grunnskoler"
 },
 "974565099": {
@@ -4285,8 +4290,8 @@
 "source": "geonorge-grunnskoler"
 },
 "974566362": {
-"lat": 69.69666,
-"lng": 18.88026,
+"lat": 69.69653,
+"lng": 18.88079,
 "source": "geonorge-grunnskoler"
 },
 "974566370": {
@@ -4964,11 +4969,6 @@
 "lng": 11.09425,
 "source": "geonorge-grunnskoler"
 },
-"974587629": {
-"lat": 59.96542,
-"lng": 11.04034,
-"source": "geonorge-grunnskoler"
-},
 "974587947": {
 "lat": 68.5573,
 "lng": 15.21744,
@@ -5545,8 +5545,8 @@
 "source": "geonorge-grunnskoler"
 },
 "974591421": {
-"lat": 59.13056,
-"lng": 11.3652,
+"lat": 59.13042,
+"lng": 11.36516,
 "source": "geonorge-grunnskoler"
 },
 "974591448": {
@@ -5970,8 +5970,8 @@
 "source": "geonorge-grunnskoler"
 },
 "974601710": {
-"lat": 70.67368,
-"lng": 23.66502,
+"lat": 70.67381,
+"lng": 23.66488,
 "source": "geonorge-grunnskoler"
 },
 "974601974": {
@@ -6281,7 +6281,7 @@
 },
 "974611414": {
 "lat": 58.98568,
-"lng": 5.73477,
+"lng": 5.73478,
 "source": "geonorge-grunnskoler"
 },
 "974611422": {
@@ -6336,7 +6336,7 @@
 },
 "974611546": {
 "lat": 58.99649,
-"lng": 5.7327,
+"lng": 5.73271,
 "source": "geonorge-grunnskoler"
 },
 "974611554": {
@@ -7036,7 +7036,7 @@
 },
 "974738120": {
 "lat": 60.44162,
-"lng": 5.46343,
+"lng": 5.46344,
 "source": "geonorge-grunnskoler"
 },
 "974738139": {
@@ -7111,12 +7111,12 @@
 },
 "974738309": {
 "lat": 60.33667,
-"lng": 5.37426,
+"lng": 5.37427,
 "source": "geonorge-grunnskoler"
 },
 "974738317": {
 "lat": 60.33854,
-"lng": 5.34255,
+"lng": 5.34256,
 "source": "geonorge-grunnskoler"
 },
 "974738325": {
@@ -7136,7 +7136,7 @@
 },
 "974738368": {
 "lat": 60.38947,
-"lng": 5.28338,
+"lng": 5.28339,
 "source": "geonorge-grunnskoler"
 },
 "974738376": {
@@ -7231,7 +7231,7 @@
 },
 "974738597": {
 "lat": 60.28686,
-"lng": 5.27021,
+"lng": 5.27022,
 "source": "geonorge-grunnskoler"
 },
 "974738600": {
@@ -7271,7 +7271,7 @@
 },
 "974739380": {
 "lat": 60.30273,
-"lng": 5.31917,
+"lng": 5.31918,
 "source": "geonorge-grunnskoler"
 },
 "974747839": {
@@ -7335,8 +7335,8 @@
 "source": "geonorge-grunnskoler"
 },
 "975267628": {
-"lat": 60.77174,
-"lng": 11.13421,
+"lat": 60.77193,
+"lng": 11.1346,
 "source": "geonorge-grunnskoler"
 },
 "975267636": {
@@ -7470,8 +7470,8 @@
 "source": "geonorge-grunnskoler"
 },
 "975268799": {
-"lat": 59.53807,
-"lng": 10.07634,
+"lat": 59.5384,
+"lng": 10.07642,
 "source": "geonorge-grunnskoler"
 },
 "975268802": {
@@ -8715,8 +8715,8 @@
 "source": "geonorge-grunnskoler"
 },
 "975273881": {
-"lat": 60.41833,
-"lng": 10.56592,
+"lat": 60.39261,
+"lng": 10.57777,
 "source": "geonorge-grunnskoler"
 },
 "975273903": {
@@ -9105,7 +9105,7 @@
 "source": "geonorge-grunnskoler"
 },
 "975275132": {
-"lat": 59.22167,
+"lat": 59.22166,
 "lng": 5.19365,
 "source": "geonorge-grunnskoler"
 },
@@ -9205,8 +9205,8 @@
 "source": "kartverket-adresse"
 },
 "975275515": {
-"lat": 59.11327,
-"lng": 6.00074,
+"lat": 59.11329,
+"lng": 6.00057,
 "source": "geonorge-grunnskoler"
 },
 "975275523": {
@@ -9600,18 +9600,18 @@
 "source": "geonorge-grunnskoler"
 },
 "975276686": {
-"lat": 61.8877,
+"lat": 61.88769,
 "lng": 5.53841,
 "source": "geonorge-grunnskoler"
 },
 "975276694": {
 "lat": 61.87073,
-"lng": 5.3139,
+"lng": 5.31391,
 "source": "geonorge-grunnskoler"
 },
 "975276708": {
 "lat": 61.76749,
-"lng": 4.87552,
+"lng": 4.87553,
 "source": "geonorge-grunnskoler"
 },
 "975276716": {
@@ -9791,7 +9791,7 @@
 },
 "975277402": {
 "lat": 62.31652,
-"lng": 5.84286,
+"lng": 5.84287,
 "source": "geonorge-grunnskoler"
 },
 "975277410": {
@@ -9846,7 +9846,7 @@
 },
 "975277674": {
 "lat": 62.18515,
-"lng": 6.08072,
+"lng": 6.08073,
 "source": "geonorge-grunnskoler"
 },
 "975277704": {
@@ -9960,7 +9960,7 @@
 "source": "geonorge-grunnskoler"
 },
 "975278115": {
-"lat": 59.15196,
+"lat": 59.15197,
 "lng": 9.62888,
 "source": "geonorge-grunnskoler"
 },
@@ -10295,8 +10295,8 @@
 "source": "geonorge-grunnskoler"
 },
 "975279332": {
-"lat": 63.80017,
-"lng": 11.56124,
+"lat": 63.80402,
+"lng": 11.56238,
 "source": "geonorge-grunnskoler"
 },
 "975279340": {
@@ -10375,13 +10375,13 @@
 "source": "geonorge-grunnskoler"
 },
 "975279626": {
-"lat": 70.6666,
-"lng": 23.69911,
+"lat": 70.66647,
+"lng": 23.69917,
 "source": "geonorge-grunnskoler"
 },
 "975279634": {
 "lat": 70.36958,
-"lng": 31.11392,
+"lng": 31.11385,
 "source": "geonorge-grunnskoler"
 },
 "975279642": {
@@ -10391,7 +10391,7 @@
 },
 "975279669": {
 "lat": 70.1126,
-"lng": 29.33538,
+"lng": 29.33536,
 "source": "geonorge-grunnskoler"
 },
 "975279677": {
@@ -10456,7 +10456,7 @@
 },
 "975279952": {
 "lat": 70.4985,
-"lng": 23.97351,
+"lng": 23.9735,
 "source": "geonorge-grunnskoler"
 },
 "975279960": {
@@ -10501,17 +10501,17 @@
 },
 "975280136": {
 "lat": 70.94521,
-"lng": 27.35784,
+"lng": 27.35783,
 "source": "geonorge-grunnskoler"
 },
 "975280152": {
 "lat": 70.57378,
-"lng": 26.99909,
+"lng": 26.99908,
 "source": "geonorge-grunnskoler"
 },
 "975280179": {
 "lat": 71.03483,
-"lng": 27.85233,
+"lng": 27.85232,
 "source": "geonorge-grunnskoler"
 },
 "975280195": {
@@ -10521,7 +10521,7 @@
 },
 "975280225": {
 "lat": 70.43674,
-"lng": 28.51064,
+"lng": 28.51062,
 "source": "geonorge-grunnskoler"
 },
 "975280233": {
@@ -10531,7 +10531,7 @@
 },
 "975280292": {
 "lat": 69.72345,
-"lng": 30.05829,
+"lng": 30.05825,
 "source": "geonorge-grunnskoler"
 },
 "975280306": {
@@ -10546,7 +10546,7 @@
 },
 "975280349": {
 "lat": 69.9735,
-"lng": 29.64091,
+"lng": 29.64088,
 "source": "geonorge-grunnskoler"
 },
 "975280357": {
@@ -10876,7 +10876,7 @@
 },
 "975281272": {
 "lat": 59.60076,
-"lng": 5.21021,
+"lng": 5.21022,
 "source": "geonorge-grunnskoler"
 },
 "975281280": {
@@ -10951,7 +10951,7 @@
 },
 "975281590": {
 "lat": 59.9832,
-"lng": 6.01195,
+"lng": 6.01196,
 "source": "geonorge-grunnskoler"
 },
 "975281604": {
@@ -11080,8 +11080,8 @@
 "source": "geonorge-grunnskoler"
 },
 "975281973": {
-"lat": 60.62747,
-"lng": 6.39373,
+"lat": 60.62765,
+"lng": 6.39449,
 "source": "geonorge-grunnskoler"
 },
 "975281981": {
@@ -11770,8 +11770,8 @@
 "source": "geonorge-grunnskoler"
 },
 "975284573": {
-"lat": 60.18133,
-"lng": 10.26701,
+"lat": 60.18115,
+"lng": 10.26762,
 "source": "geonorge-grunnskoler"
 },
 "975284581": {
@@ -12206,7 +12206,7 @@
 },
 "975286061": {
 "lat": 60.51118,
-"lng": 4.90228,
+"lng": 4.90229,
 "source": "geonorge-grunnskoler"
 },
 "975286118": {
@@ -12236,7 +12236,7 @@
 },
 "975286177": {
 "lat": 60.52307,
-"lng": 5.50966,
+"lng": 5.50967,
 "source": "geonorge-grunnskoler"
 },
 "975286185": {
@@ -12326,7 +12326,7 @@
 },
 "975286614": {
 "lat": 65.82224,
-"lng": 12.42279,
+"lng": 12.42257,
 "source": "geonorge-grunnskoler"
 },
 "975286673": {
@@ -12621,7 +12621,7 @@
 },
 "975287629": {
 "lat": 60.35183,
-"lng": 5.11118,
+"lng": 5.11119,
 "source": "geonorge-grunnskoler"
 },
 "975287653": {
@@ -13250,8 +13250,8 @@
 "source": "geonorge-grunnskoler"
 },
 "975290204": {
-"lat": 61.45473,
-"lng": 5.86676,
+"lat": 61.44991,
+"lng": 5.86422,
 "source": "geonorge-grunnskoler"
 },
 "975290212": {
@@ -13566,7 +13566,7 @@
 },
 "975294684": {
 "lat": 70.64219,
-"lng": 29.73832,
+"lng": 29.73829,
 "source": "geonorge-grunnskoler"
 },
 "975294749": {
@@ -13621,7 +13621,7 @@
 },
 "975294986": {
 "lat": 66.01537,
-"lng": 12.63919,
+"lng": 12.63917,
 "source": "geonorge-grunnskoler"
 },
 "975294994": {
@@ -13885,8 +13885,8 @@
 "source": "geonorge-grunnskoler"
 },
 "975298655": {
-"lat": 70.72192,
-"lng": 23.79715,
+"lat": 70.72196,
+"lng": 23.79803,
 "source": "geonorge-grunnskoler"
 },
 "975298663": {
@@ -13990,7 +13990,7 @@
 "source": "geonorge-grunnskoler"
 },
 "975299465": {
-"lat": 70.69176,
+"lat": 70.69167,
 "lng": 23.70065,
 "source": "geonorge-grunnskoler"
 },
@@ -14026,7 +14026,7 @@
 },
 "975299686": {
 "lat": 70.1964,
-"lng": 28.16902,
+"lng": 28.16901,
 "source": "geonorge-grunnskoler"
 },
 "975299694": {
@@ -14446,7 +14446,7 @@
 },
 "976823397": {
 "lat": 59.72898,
-"lng": 10.21476,
+"lng": 10.21475,
 "source": "geonorge-grunnskoler"
 },
 "976824202": {
@@ -14891,7 +14891,7 @@
 },
 "980861597": {
 "lat": 69.69109,
-"lng": 29.98815,
+"lng": 29.98812,
 "source": "geonorge-grunnskoler"
 },
 "980880591": {
@@ -15360,8 +15360,8 @@
 "source": "geonorge-grunnskoler"
 },
 "986615539": {
-"lat": 68.91749,
-"lng": 17.16436,
+"lat": 68.91737,
+"lng": 17.16406,
 "source": "geonorge-grunnskoler"
 },
 "986755063": {
@@ -15441,7 +15441,7 @@
 },
 "987781475": {
 "lat": 60.57019,
-"lng": 5.48548,
+"lng": 5.48549,
 "source": "geonorge-grunnskoler"
 },
 "987865997": {
@@ -15606,7 +15606,7 @@
 },
 "990804540": {
 "lat": 59.35006,
-"lng": 5.33037,
+"lng": 5.33038,
 "source": "geonorge-grunnskoler"
 },
 "990805539": {
@@ -15636,7 +15636,7 @@
 },
 "991639497": {
 "lat": 70.08041,
-"lng": 29.74564,
+"lng": 29.74561,
 "source": "geonorge-grunnskoler"
 },
 "991673628": {
@@ -15652,6 +15652,11 @@
 "991846123": {
 "lat": 58.02879,
 "lng": 7.47711,
+"source": "geonorge-grunnskoler"
+},
+"992098554": {
+"lat": 66.22551,
+"lng": 13.60523,
 "source": "geonorge-grunnskoler"
 },
 "992157712": {
@@ -15776,7 +15781,7 @@
 },
 "994427067": {
 "lat": 61.73239,
-"lng": 6.5014,
+"lng": 6.50141,
 "source": "geonorge-grunnskoler"
 },
 "994427741": {
@@ -15966,7 +15971,7 @@
 },
 "996264491": {
 "lat": 70.17426,
-"lng": 28.55257,
+"lng": 28.55256,
 "source": "geonorge-grunnskoler"
 },
 "996377210": {

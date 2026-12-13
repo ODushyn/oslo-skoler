@@ -17,7 +17,7 @@ MAALFORM_SLUG = {'Bokmål': 'bokmal', 'Nynorsk': 'nynorsk'}
 # UPDATE THIS SINGLE VALUE EACH YEAR when new data arrives.
 # Format: 'YYYY-YY'  e.g. '2025-26', '2026-27'
 # ─────────────────────────────────────────────────────────────────────────────
-CURRENT_YEAR = '2025-26'
+CURRENT_YEAR = '2026-27'
 
 
 def parse_csv_to_objects(file_path, school_type=None):

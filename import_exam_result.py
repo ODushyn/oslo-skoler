@@ -19,8 +19,9 @@ EXAMPLE (for the 2026-27 school year)
 WHAT THIS SCRIPT DOES
 ---------------------
 1. Validates that both source files exist.
-2. Geocodes schools from both source files → writes two CSVs to processed-data/
-   (already-geocoded schools are served from cache, so this is fast for known schools).
+2. Reads both source files and writes two CSVs to processed-data/, with each school's position
+   by organisation number from cached-data/school-locations.json (refresh it first with
+   python school_locations.py --refresh, so new schools get a position).
 3. Updates the CURRENT_YEAR constant in create_map.py to the new year.
 4. Regenerates static/js/school-data.json (only new-year schools on the map;
    all previous years become historical data automatically).
@@ -53,14 +54,14 @@ def validate_file_exists(path: str) -> Path:
 def geocode_source_file(source_csv: Path) -> Path:
     """Run create_csv_with_coordinates.py on a source file.
     Returns the path to the produced processed-data CSV."""
-    print(f"\n[STEP] Geocoding: {source_csv.name}")
+    print(f"\n[STEP] Reading: {source_csv.name}")
     subprocess.run(
         [sys.executable, 'create_csv_with_coordinates.py', str(source_csv)],
         check=True,
     )
     output_path = Path('processed-data') / source_csv.name
     if not output_path.exists():
-        sys.exit(f"[ERROR] Geocoding finished but expected output not found: {output_path}")
+        sys.exit(f"[ERROR] Reading finished but expected output not found: {output_path}")
     print(f"  ✓ Saved to {output_path}")
     return output_path
 

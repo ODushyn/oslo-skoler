@@ -462,6 +462,7 @@ Opens the site on http://localhost:8000. Unlike `python3 -m http.server`, it tel
 
 ```
 oslo-skoler/
+├── nasjonale_prover.py     # Downloads nasjonale prøver from Udir as CSV (run each year)
 ├── import_exam_result.py   # ⭐ Annual import of nasjonale prøver (run each year)
 ├── create_map.py           # Builds static/js/school-data.json
 ├── school_details.py       # One detail file per school: static/data/skoler/<orgnr>.json
@@ -502,13 +503,23 @@ Run `python3 dev_server.py` and open http://localhost:8000. Opening `index.html`
 
 ### Adding a New School Year
 
-When UDIR publishes new data (typically February–March each year):
+Udir publishes the results of the autumn tests in November (2026-27: 12 November 2026).
 
-**1. Download the two CSV exports from Udir's statistikkbank**
-- Nasjonale prøver → 5. trinn → export as CSV → save to `source-data/`
-- Nasjonale prøver → ungdomstrinn → export as CSV → save to `source-data/`
+**1. Get the two CSV files**
 
-File names follow the pattern: `YYYY-YY_YYYYMMDD-HHMM_Nasjonale_proever_5._trinn.csv`
+`nasjonale_prover.py` downloads them from Udir's statistics portal (open API, NLOD) in the format of the
+statistikkbank export and saves them to `source-data/`:
+
+```bash
+python nasjonale_prover.py --years     # which school years Udir has published
+python nasjonale_prover.py 2026-27     # writes the two files and prints the import command
+```
+
+Exporting by hand from Udir's statistikkbank still works (Nasjonale prøver → 5. trinn and → ungdomstrinn →
+export as CSV → save to `source-data/`). File names follow the pattern:
+`YYYY-YY_YYYYMMDD-HHMM_Nasjonale_proever_5._trinn.csv`
+
+Then refresh the school positions, so new schools get one: `python school_locations.py --refresh`
 
 **2. Run the update script**
 
@@ -520,7 +531,7 @@ python import_exam_result.py 2026-27 \
 
 This single command:
 1. Validates both source files exist
-2. Geocodes new schools (cached schools are instant)
+2. Adds each school's position by organisation number (`cached-data/school-locations.json`)
 3. Writes two files to `processed-data/`
 4. Updates `CURRENT_YEAR` in `create_map.py`
 5. Regenerates `static/js/school-data.json`
