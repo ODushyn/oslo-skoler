@@ -43,6 +43,53 @@
     map.attributionControl.setPrefix(false);
     keyboardPopupFocus(map);
     addColorLegend(map);
+
+    // A popup keeps to the part of the map that nothing covers: below the search field and «Fargene», left of the
+    // tools and above the zoom buttons. They move with the screen width, so they are measured when it opens, and the
+    // popup is no wider and no taller than that part (it scrolls inside). The photo loads after the popup opens and
+    // makes it taller: it is placed again then, so «Les mer om skolen» is not left below the map's edge.
+    function popupRoom() {
+        const box = map.getContainer().getBoundingClientRect();
+        const rect = selector => {
+            const node = document.querySelector(selector);
+            const r = node && node.getBoundingClientRect();
+            return r && r.width && r.height ? r : null;
+        };
+        const gap = 8;
+        const above = ['.map-page__top', '.leaflet-top.leaflet-left'].map(rect).filter(Boolean);
+        const tools = rect('.map-tools');
+        const below = rect('.leaflet-bottom.leaflet-right');
+        const room = {
+            top: Math.max(16, ...above.map(r => r.bottom - box.top + gap)),
+            left: 12,
+            right: tools && tools.left > box.left + box.width / 2 ? box.right - tools.left + gap : 16,
+            bottom: below ? Math.max(16, box.bottom - below.top + gap) : 16
+        };
+        room.width = box.width - room.left - room.right;
+        room.height = box.height - room.top - room.bottom;
+        return room;
+    }
+    map.on('popupopen', event => {
+        const popup = event.popup;
+        const room = popupRoom();
+        popup.options.autoPanPaddingTopLeft = [room.left, room.top];
+        popup.options.autoPanPaddingBottomRight = [room.right, room.bottom];
+        // The content's width; the popup's own padding and border add about 48 px, its padding, tip and the marker under it about 64 px in height
+        popup.options.maxWidth = Math.max(180, Math.min(320, room.width - 48));
+        popup.options.minWidth = Math.min(popup.options.minWidth || 50, popup.options.maxWidth);
+        popup.options.maxHeight = Math.max(160, room.height - 64);
+        // Leaflet skips the pan while the map still pans from opening (with the old padding): place it again after
+        const place = () => {
+            if (!popup.isOpen()) return;
+            if (map._panAnim && map._panAnim._inProgress) map.once('moveend', place);
+            else popup.update();
+        };
+        place();
+        const box = popup.getElement();
+        if (box) box.querySelectorAll('img').forEach(img => {
+            if (!img.complete) img.addEventListener('load', place, { once: true });
+        });
+    });
     let baseName = 'openfreemap';
     let baseLayer = BASE_MAPS[baseName]().addTo(map);
     map.on('moveend', () => {
@@ -101,7 +148,7 @@
         });
         // The same popup as on the front page's map (shared.js)
         // The popup keeps clear of the search field at the top and the tools on the right
-        return marker.bindPopup(() => createPopupContent([school]), { maxWidth: 320, autoPanPaddingTopLeft: [16, 96], autoPanPaddingBottomRight: [72, 24] });
+        return marker.bindPopup(() => createPopupContent([school]), { maxWidth: 320 });
     }
 
     // Data files, each fetched the first time a layer or the address search needs it

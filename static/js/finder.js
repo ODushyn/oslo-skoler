@@ -53,6 +53,15 @@ const Finder = (() => {
     let addressMarker = null;
     let keepList = false;   // true after a school was picked from the list, until the user moves the map
     let announceList = true;   // say the list's count once after the next render (see renderList)
+    // Right after a choice the page still settles: the start view goes away, chips and notices appear, the map
+    // column changes size (up to seconds later), and the list is drawn again. Until the user does anything, the
+    // screen-reader status follows the heading (sayStatus) and the map keeps the view that was chosen (keepView).
+    let sayStatus = null;
+    let keepView = null;
+    ['pointerdown', 'keydown', 'wheel'].forEach(type => document.addEventListener(type, () => {
+        sayStatus = null;
+        keepView = null;
+    }, true));
     let listBounds = null;  // the map area the list was last built from
     let searchItems = [];   // what the search list shows: schools, kommuner, a postnummer and addresses
     let addressAbort = null;
@@ -136,6 +145,11 @@ const Finder = (() => {
 
         // Remember the whole view when leaving the page, so "Tilbake" on a school page returns to it
         window.addEventListener('pagehide', saveView);
+        // A language link opens this page again in another language: the same search and list, not the start
+        document.addEventListener('click', event => {
+            if (!event.target.closest('a[data-lang-keep]')) return;
+            try { sessionStorage.setItem(RETURN_KEY, '1'); } catch (_) { /* storage blocked */ }
+        }, true);
 
         const sharedSchool = fromUrl.school && entryFor(fromUrl.school);
         const savedView = returningView();
@@ -737,7 +751,9 @@ const Finder = (() => {
     function fitToFiltered() {
         if (!filtered.length) return;
         const bounds = L.latLngBounds(filtered.map(e => [e.school.lat, e.school.lng]));
-        map.fitBounds(bounds, { padding: [40, 40], maxZoom: 14 });
+        // The map column may still change size (the start view goes away): the whole kommune stays in view
+        keepView = () => map.fitBounds(bounds, { padding: [40, 40], maxZoom: 14, animate: false });
+        keepView();
     }
 
     // ── School list ──────────────────────────────────────────────────────
@@ -1342,6 +1358,13 @@ const Finder = (() => {
         });
     }
 
+    // The status says the count once; drawn again while the page settles, it is corrected, not repeated
+    function updateStatus() {
+        if (!sayStatus) return;
+        const text = sayStatus();
+        if (el('listStatus').textContent !== text) el('listStatus').textContent = text;
+    }
+
     // `bounds`: the area the list is built from (by default the visible map)
     function renderList(bounds = map.getBounds()) {
         // Any other change (filters, address, sorting) shows the schools in the map view again
@@ -1400,10 +1423,14 @@ const Finder = (() => {
         renderKretsNote();
         // Screen readers hear the new count once, after a choice; moving the map does not repeat it
         if (announceList) {
-            const own = !el('kretsNote').hidden && el('kretsNote').querySelector('.own-school__name');
-            el('listStatus').textContent = [own ? `${t('Skolekrets for adressen')}: ${own.textContent}` : '', el('resultsTitle').textContent].filter(Boolean).join('. ');
+            sayStatus = () => {
+                // The address's schools (barneskole and ungdomsskole, once when it is the same school)
+                const own = el('kretsNote').hidden ? [] : [...new Set([...el('kretsNote').querySelectorAll('.own-school .school-card__name')].map(n => n.textContent.trim()))];
+                return [own.length ? `${t('Skolekrets for adressen')}: ${own.join(', ')}` : '', el('resultsTitle').textContent].filter(Boolean).join('. ');
+            };
             announceList = false;
         }
+        updateStatus();
         el('schoolList').innerHTML = visible.map((e, i) => schoolCard(e, ref, i)).join('');
         // The first list replaces the loading placeholders
         el('schoolList').removeAttribute('aria-busy');
@@ -1628,11 +1655,28 @@ const Finder = (() => {
             : `${formatDistance(meters)} · ${t('ca. {minutes} min å gå', { minutes: walk.minutes })}`;
     }
 
-    // Jump to a school without animation and open its popup once the marker is on the map
+    // Jump to a school without animation and open its popup once the marker is on the map.
+    // Up to 960 px the big map waits out of sight (styles.css), and so does a folded map on wider screens. A popup
+    // on a hidden map pans the school out of its view, and the list (the schools in that view) lost the school or
+    // was empty. So the school gets the small map at the top of the list there, as after a pick from the name
+    // search on phones (showSchool); a folded map on a wide screen opens, since the link is for this school.
+    const mapOutOfSight = window.matchMedia('(max-width: 960px)');
     function openSchoolAt(entry) {
         leaveStart();
+        if (!mapOutOfSight.matches && !mapOpen) setMapOpen(true, false);
         map.setView([entry.school.lat, entry.school.lng], 15, { animate: false });
-        cluster.zoomToShowLayer(entry.marker, () => entry.marker.openPopup());
+        cluster.zoomToShowLayer(entry.marker, () => {
+            if (mapOutOfSight.matches) openMiniMap(document.querySelector('.results-head'), entry, { popup: true });
+            else entry.marker.openPopup();
+            // Only now is the list the one for this school (leaveStart and the zoom draw it first): screen readers
+            // hear the school and that count, and keyboard users start at the list, not at the top of the page
+            // The map may still move on its own (the popup pans to fit, the layout settles), and the list is drawn
+            // again: the status follows that count until the user does anything (sayStatus)
+            announceList = false;
+            sayStatus = () => `${t('{name} vises på kartet', { name: entry.school.name })}. ${el('resultsTitle').textContent}`;
+            updateStatus();
+            el('resultsTitle').focus({ preventScroll: true });
+        });
     }
 
     // Zoom to a school (from the list or the name search). If the filters hide it,
@@ -1642,15 +1686,16 @@ const Finder = (() => {
         if (!entry) return;
         leaveStart();
         if (!passes(entry)) resetFilters();
-        keepList = fromList;
-        zoomToMarker(entry.marker, map, cluster);
-
-        // Phones: a pick from the name search opens a small map at the top of the list (list cards open
-        // it under themselves, see the card click)
-        if (phoneLayout.matches && !fromList) {
-            closeCards();
-            openMiniMap(document.querySelector('.results-head'), entry, { popup: true });
+        // A pick from the name search opens the school as a link to it does: in the list, with its popup (on the
+        // small map where the big one is out of sight), focus on the list and the count said (openSchoolAt)
+        if (!fromList) {
+            if (phoneLayout.matches) closeCards();
+            keepList = false;
+            openSchoolAt(entry);
+            return;
         }
+        keepList = true;
+        zoomToMarker(entry.marker, map, cluster);
     }
 
     // ── Phones: only the list; a tapped school opens under itself ──
@@ -1921,7 +1966,10 @@ const Finder = (() => {
         for (let node = grid; node && node !== document.body; node = node.parentElement) {
             for (let sibling = node.previousElementSibling; sibling; sibling = sibling.previousElementSibling) above.observe(sibling);
         }
-        new ResizeObserver(() => map.invalidateSize()).observe(el('resultsMap'));
+        new ResizeObserver(() => {
+            map.invalidateSize();
+            if (keepView) keepView();
+        }).observe(el('resultsMap'));
     }
 
     // The map's buttons in the lower right corner, the same as on /kart: «Min posisjon» (where the browser
@@ -2203,7 +2251,8 @@ const Finder = (() => {
             return;
         }
         const bounds = L.latLngBounds([here, ...nearest.map(hit => [hit.entry.school.lat, hit.entry.school.lng])]);
-        map.fitBounds(bounds, { maxZoom: 14, padding: [40, 40], animate: false });
+        keepView = () => map.fitBounds(bounds, { maxZoom: 14, padding: [40, 40], animate: false });
+        keepView();
     }
 
     function clearAddress() {

@@ -678,6 +678,7 @@ window.I18N_UK = {
     "Ja, godta": "Так, погоджуюсь",
     "Nei takk": "Ні, дякую",
     "Endre valg for statistikk": "Змінити вибір щодо статистики",
+    "{name} vises på kartet": "{name} показано на мапі",
     "Fargene": "Кольори",
     "Fargene på kartet": "Кольори на карті",
     "Fargene viser resultater på nasjonale prøver": "Кольори показують результати національних тестів",
