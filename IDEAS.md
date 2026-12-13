@@ -2,6 +2,36 @@
 
 Things we have looked at but not done yet. Newest first.
 
+## Better data: what to fix first, and where to find more (checked 13 December 2026)
+
+Share of the 3 198 map entries (2 550 schools; a school with barne- and ungdomstrinn has two) with a value:
+nasjonale prøver 70 %, Trivsel 79 %, Mobbing 49 % (Udir hides small groups, nothing to fix), GSI 99 %,
+photo 23 %. In order:
+
+1. **Photo review** (see «Photos, in order» below): 452 of the 536 candidates are still not reviewed.
+2. **School names.** 19 names start with «<X> kommune - » (Harstad, Volda …), so the page address does too
+   (`skoler/volda/volda-kommune-oyra-skule`), and 315 have «avd», «Stiftelsen», «AS» or «STI». Show a short
+   name and keep the full one for search. Old addresses already redirect (`site_pages.py`), so the slugs can change.
+3. **Schools without a position.** 10 schools with 2026-27 results are not on the map (no position in
+   Geonorge, NSR, Kartverket or Nominatim), for example Aursmoen skole (Aurskog-Høland), Myking friskule
+   (Alver), Stiftelsen Davinci montessoriskole (Bergen). The list is printed by `create_csv_with_coordinates.py`.
+   A position from Kartverket's address register, checked by a person, fixes them.
+4. **Spesialundervisning** (elever med individuelt tilrettelagt opplæring, ITO): `GSI_GSK/30/2`, per school,
+   2021-22 to 2025-26, questions 3810 «Elever med ITO» and 3834 «Elever ved skolen». Same pattern as
+   forsterket norsk in `gsi.py`; store the share in percent. Not in the table below.
+5. **Grunnskolepoeng and fravær** for 10. trinn: see the table below.
+6. **The other GSI reports** (table below): every `GSI_GSK` report says «Sist oppdatert: 17.12.2026», so
+   2026-27 comes then. The nightly check only refreshes the reports `gsi.py` already reads.
+7. **Skolekretser for more kommuner.** Today 54 of about 357 kommuner (`static/js/skolekretser.json`).
+   Geonorge's catalogue and data.norge.no only list Halden, Fredrikstad and Stavanger, which are used
+   already. Other kommuner need their own WMS/WFS and permission, as with PBE in Oslo; start with the largest
+   (Bergen, Trondheim, Bærum, Kristiansand). Not checked: their map portals were not opened.
+8. **Address on the static school pages.** NSR's list (`v4/enheter`) has no address, only names, numbers,
+   types and `DatoEndret`; the address is on each school's own NSR page. With `DatoEndret` the nightly refresh
+   can download only the pages of schools that changed.
+
+Not per school: economy (`OekonomiG`, per kommune, only 2004–2005) and overganger (`OvergangerG`, per kommune).
+
 ## More photos and more facts per school (checked 13 December 2026)
 
 Today 643 of the 2 550 schools on the map have a photo (25 %), and 334 have a gallery of two or more. All
@@ -11,7 +41,7 @@ photos come from Wikimedia Commons through Wikidata (`photos.py`) or the hand-ap
 ### Photos, in order
 
 1. **Approve the photos already found.** `cached-data/photo-candidates.json` has 536 candidate photos for
-   260 schools that nobody has reviewed yet (`photo-review.json` is empty). Open `review/bilder.html`
+   260 schools; 84 are reviewed (all rejected, 13 December 2026), 452 are left. Open `review/bilder.html`
    (`python photo_search.py --review`), approve or reject, run `school_details.py`. No new code.
 2. **Wikidata items with a photo but no organisation number.** Of 479 items of the class «skole» (Q3914) in
    Norway, 102 have a photo (P18) and no orgnr (P2333), so `photos.py` cannot find them. 16 of them have
@@ -52,6 +82,7 @@ All in `statistikkportalen.udir.no/api/rapportering/rest/v1/Statistikk/GSK/`, th
 | Teachers without approved education, teachers' competence in norsk/matte/engelsk | `GSI_GSK/23/1`, `24/1` | 2025-26 (2026-27 on 17 Dec) | | | |
 | Foreign languages taught | `GSI_GSK/51/1` | 2025-26 | | | |
 | SFO: children, full-time places, staff | `GSI_GSK/61/1`, `62/1` | 2025-26 | | | |
+| Spesialundervisning (elever med ITO, elever ved skolen) | `GSI_GSK/30/2` | 2025-26 (2026-27 on 17 Dec) | | | |
 
 - Overganger (to videregående) is only published per kommune, not per school.
 - Skolebidrag needs a careful text: it is an estimate with wide uncertainty, it is not a ranking, and
