@@ -1,6 +1,6 @@
-# Daily data refresh: checks Udir (Elevundersøkelsen) and Nasjonalt skoleregister, rebuilds the site
+# Daily data refresh: checks Udir (Elevundersøkelsen, GSI) and Nasjonalt skoleregister, rebuilds the site
 # data when they have changed, and commits the result. GitHub Pages then publishes it.
-# What is checked, and why nasjonale prøver, GSI and skolekretser are not, is described in update_data.py.
+# What is checked, and why nasjonale prøver and skolekretser are not, is described in update_data.py.
 name: Oppdater data
 
 on:

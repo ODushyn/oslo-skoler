@@ -3,14 +3,19 @@ Teacher density, pupil numbers and forsterket opplæring i norsk per school, fro
 
 GSI (Grunnskolens informasjonssystem) counts every grunnskole on 1 October each year. Udir publishes
 the numbers in its statistics portal without login (open statistics, Norsk lisens for offentlige
-data, NLOD). Small numbers are hidden by Udir ("*") and stored as missing. Two reports are used:
+data, NLOD). Small numbers are hidden by Udir ("*") and stored as missing. Two kinds of report are used:
 
-- «Lærertetthet» (GSK_Laerertetthet): lærertetthet i ordinær undervisning, that is pupils per
-  teacher in ordinary teaching, for 1.-4., 5.-7. and 8.-10. trinn.
+- Lærertetthet i ordinær undervisning, that is pupils per teacher in ordinary teaching, for 1.-4.,
+  5.-7. and 8.-10. trinn.
   https://www.udir.no/tall-og-forskning/statistikk/statistikk-grunnskole/tall-for-larertetthet-i-grunnskolen/
-- «Elever og skoler» (GSK_Elev_Skol): number of pupils, and number of pupils with
-  forsterket opplæring i norsk (særskilt norskopplæring). We store the share in percent.
+- Number of pupils, and number of pupils with forsterket opplæring i norsk (særskilt norskopplæring).
+  We store the share in percent.
   https://www.udir.no/tall-og-forskning/statistikk/statistikk-grunnskole/tall-om-elever-og-skoler/
+
+In 2026 Udir moved GSI to a new system. Since then the school years from 2021-22 are in the table
+«GSI_GSK» (reports 26/1 and 12/1), and the old table «GSI» (reports 2/4 and 1/8) only has the years
+up to 2020-21. Each year is taken from the newest report that has it. A year no report has any more
+keeps its numbers from the previous cache.
 
 For each school (organisation number), its kommune and the whole country, every school year since
 2014-15. Cached in cached-data/gsi.json. Refresh with:
@@ -22,13 +27,23 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
-API = 'https://statistikkportalen.udir.no/api/rapportering/rest/v1/Statistikk/GSK/GSI/'
-LAERERTETTHET = '2/4'
-ELEVER = '1/8'
-TRINN_GROUPS = {15: '1-4', 16: '5-7', 14: '8-10'}   # TrinnGruppeID in «Lærertetthet»
+API = 'https://statistikkportalen.udir.no/api/rapportering/rest/v1/Statistikk/GSK/'
+TRINN_GROUPS = {15: '1-4', 16: '5-7', 14: '8-10'}   # TrinnGruppeID, the same in old and new reports
+TRINN_LABELS = {'1.-4. årstrinn': '1-4', '5.-7. årstrinn': '5-7', '8.-10. årstrinn': '8-10'}
+# (report, filter without unit and year), newest first
+LAERERTETTHET = [
+    ('GSI_GSK/26/1', 'KommunalitetID(-10)_SpoersmaalID(4374)_TrinnGruppeID(15_16_14)'),
+    ('GSI/2/4', 'KommunalitetID(-10)_SpoersmaalID(4)_TrinnGruppeID(15_16_14)'),
+]
+# Columns: pupils, pupils with forsterket opplæring i norsk
+ELEVER = [
+    ('GSI_GSK/12/1', 'KjoennID(-10)_KommunalitetID(-10)_SpoersmaalID(3834_3850)_TrinnID(-10)'),
+    ('GSI/1/8', 'KjoennID(-10)_KommunalitetID(-10)_SpoersmaalID(1_3)_TrinnID(-10)'),
+]
 CACHE_FILE = Path('cached-data/gsi.json')
 USER_AGENT = 'skolekartet.no data refresh (https://skolekartet.no)'
 SOURCE_URL = 'https://www.udir.no/tall-og-forskning/statistikk/statistikk-grunnskole/tall-for-larertetthet-i-grunnskolen/'
+KEYS = ('laerertetthet', 'elever', 'norsk')
 
 
 def _fetch_json(path, **params):
@@ -40,9 +55,15 @@ def _fetch_json(path, **params):
 
 def _number(text):
     try:
-        return float(str(text).replace(' ', '').replace(' ', '').replace(',', '.'))
+        return float(str(text).replace(' ', '').replace('\u00a0', '').replace(',', '.'))
     except (TypeError, ValueError):
         return None
+
+
+def year_name(year_id):
+    """202510 -> '2025-26'."""
+    start = int(str(year_id)[:4])
+    return f'{start}-{str(start + 1)[2:]}'
 
 
 def _units(table):
@@ -52,9 +73,17 @@ def _units(table):
     return schools, [y['id'] for y in values['TidID']]
 
 
-def _rows(table, year, rest, schools):
+def newest_year():
+    """The newest school year in Udir's lærertetthet report, e.g. '2026-27' (for update_data.py)."""
+    return max(year_name(y) for y in _units(LAERERTETTHET[0][0])[1])
+
+
+def _data(table, year, rest):
+    return _fetch_json(f'{table}/data', radSti='**', filter=f'EnhetID(-12)_{rest}_TidID({year})')
+
+
+def _rows(data, schools):
     """(kind, key, values): the row path is national.fylke.kommune.school; kommuner by name."""
-    data = _fetch_json(f'{table}/data', radSti='**', filter=f'EnhetID(-12)_{rest}_TidID({year})')
     for row in data['rows']:
         depth = row['id'].count('.')
         if depth == 0:
@@ -65,6 +94,15 @@ def _rows(table, year, rest, schools):
             yield 'school', schools[row['id'].split('.')[-1]], row['data']
 
 
+def _trinn_columns(data):
+    """The trinn group of each column, read from the column headers (old and new reports order them differently)."""
+    for level in data['metadata']['columns']:
+        groups = [TRINN_LABELS.get(column['name']) for column in level]
+        if groups and all(groups):
+            return groups
+    raise RuntimeError('No trinn columns in the lærertetthet report')
+
+
 def _put(result, kind, code, key, year, value):
     if value is None:
         return
@@ -72,30 +110,59 @@ def _put(result, kind, code, key, year, value):
     target.setdefault(key, {})[year] = value
 
 
+def _by_year(reports):
+    """school year id -> (report, filter, school ids) from the newest report that has the year."""
+    chosen = {}
+    for table, rest in reports:
+        schools, years = _units(table)
+        for year in years:
+            chosen.setdefault(year, (table, rest, schools))
+    return chosen
+
+
+def _keep_missing_years(result, previous):
+    """Years in the previous cache that no report has any more are kept as they were."""
+    fetched = {y for unit in [result['national'], *result['kommunes'].values(), *result['schools'].values()]
+               for key in KEYS for y in unit.get(key, {})}
+    kept = set()
+    units = [('national', None, previous.get('national', {}))]
+    units += [('kommune', k, v) for k, v in previous.get('kommunes', {}).items()]
+    units += [('school', k, v) for k, v in previous.get('schools', {}).items()]
+    for kind, code, unit in units:
+        for key in KEYS:
+            for year, value in unit.get(key, {}).items():
+                if year not in fetched:
+                    _put(result, kind, code, key, year, value)
+                    kept.add(year)
+    if kept:
+        print(f"Kept from the previous cache (no report has them now): {', '.join(sorted(kept))}")
+
+
 def refresh_cache(path=CACHE_FILE):
+    previous = load_cache(path) or {}
     result = {'source': 'Utdanningsdirektoratet, Grunnskolens informasjonssystem (GSI), NLOD',
               'sourceUrl': SOURCE_URL, 'national': {}, 'kommunes': {}, 'schools': {}}
 
-    schools, years = _units(LAERERTETTHET)
-    trinn = '_'.join(str(t) for t in TRINN_GROUPS)
-    for year in sorted(years):
-        name = f'{str(year)[:4]}-{str(int(str(year)[:4]) + 1)[2:]}'
-        for kind, code, values in _rows(LAERERTETTHET, year, f'KommunalitetID(-10)_SpoersmaalID(4)_TrinnGruppeID({trinn})', schools):
-            density = {group: _number(v) for group, v in zip(TRINN_GROUPS.values(), values) if _number(v) is not None}
+    for year, (table, rest, schools) in sorted(_by_year(LAERERTETTHET).items()):
+        name = year_name(year)
+        data = _data(table, year, rest)
+        groups = _trinn_columns(data)
+        for kind, code, values in _rows(data, schools):
+            # 0,00 means the unit has no pupils on that trinn (the new reports write it, the old left it empty)
+            density = {group: _number(v) for group, v in zip(groups, values) if (_number(v) or 0) > 0}
             _put(result, kind, code, 'laerertetthet', name, density or None)
-        print(f'Lærertetthet {name}')
+        print(f'Lærertetthet {name} ({table})')
 
-    schools, years = _units(ELEVER)
-    for year in sorted(years):
-        name = f'{str(year)[:4]}-{str(int(str(year)[:4]) + 1)[2:]}'
-        # Columns in order: Antall elever, Antall elever med forsterket opplæring i norsk
-        for kind, code, values in _rows(ELEVER, year, 'KjoennID(-10)_KommunalitetID(-10)_SpoersmaalID(1_3)_TrinnID(-10)', schools):
+    for year, (table, rest, schools) in sorted(_by_year(ELEVER).items()):
+        name = year_name(year)
+        for kind, code, values in _rows(_data(table, year, rest), schools):
             pupils, norsk = (_number(v) for v in values[:2])
             _put(result, kind, code, 'elever', name, int(pupils) if pupils else None)
             if pupils and norsk is not None:
                 _put(result, kind, code, 'norsk', name, round(100 * norsk / pupils, 1))
-        print(f'Elever {name}')
+        print(f'Elever {name} ({table})')
 
+    _keep_missing_years(result, previous)
     path.write_text(json.dumps(result, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
     print(f"Saved GSI numbers for {len(result['schools'])} schools to {path} ({path.stat().st_size // 1024} kB)")
     return result

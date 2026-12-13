@@ -12,13 +12,15 @@ Checks the open sources whose numbers can change during the school year:
   2 December, published on 10 December), so an update counts only from its publication date.
 - Nasjonalt skoleregister (NSR, NLOD): downloaded every day. It is small and changes often
   (new and closed schools, owner type).
+- GSI (lærertetthet, pupils, forsterket norsk; Udir's statistics portal, NLOD): new numbers once a
+  year, in December. Udir's list of school years in the lærertetthet report is checked; the reports
+  are downloaded again only when it has a year the cache does not have yet.
 When a source has changed, create_map.py and school_details.py rebuild the site data, and site_pages.py
 the pages for search engines under skoler/ and sitemap.xml.
 
-Nasjonale prøver are not in Udir's open API. They are published once a year and imported by hand
-with import_exam_result.py (see README). GSI (gsi.py, new numbers each December), the skolekretser
-(skolekretser.py) and Oslo's feeder list (ungdomsskole_oslo.py) are not checked here either: refresh
-them by hand, then run create_map.py, school_details.py and site_pages.py.
+Nasjonale prøver are published once a year (November) and imported by hand with nasjonale_prover.py
+and import_exam_result.py (see README). The skolekretser (skolekretser.py) and Oslo's feeder list
+(ungdomsskole_oslo.py) are not checked here either: refresh them by hand, then run create_map.py, school_details.py and site_pages.py.
 
 Writes static/js/data-status.json: the day all sources were last checked and the day each source
 last changed. The footer shows the check date. If a source cannot be reached, the old data is
@@ -32,6 +34,8 @@ import subprocess
 import sys
 import urllib.request
 from pathlib import Path
+
+import gsi
 
 UDIR_TABLES = 'https://api.statistikkbanken.udir.no/api/rest/v2/Eksport'
 ELEVUNDERSOKELSEN_TABLES = (148, 150)   # EUG - Indikator, EUG - Mobbing
@@ -92,6 +96,17 @@ def main():
             changed.append('Elevundersøkelsen')
     except Exception as error:  # keep the old data, report below
         failed.append(f'Elevundersøkelsen: {error}')
+
+    try:
+        cache = gsi.load_cache() or {}
+        cached = max(cache.get('national', {}).get('laerertetthet', {}) or [''])
+        newest = gsi.newest_year()
+        if newest > cached:
+            run('gsi.py', '--refresh')
+            sources['gsi'] = newest
+            changed.append(f'GSI {newest}')
+    except Exception as error:
+        failed.append(f'GSI: {error}')
 
     try:
         before = file_hash(NSR_CACHE)
