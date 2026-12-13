@@ -1581,7 +1581,7 @@ const Finder = (() => {
 
     // ↑ or ↓ after Trivsel and Mobbing: over or under the national average, compared at the shown precision
     // (one decimal), in the text colour like the arrow on «Snitt».
-    // Trivsel has no national value in the list data: 4,1 on both 7. and 10. trinn in 2025-26 (Udir).
+    // Trivsel has no national value in the list data: 4,1 on both 7. and 10. trinn in 2025-26 and 2026-27 (Udir).
     const TRIVSEL_NATIONAL = 4.1;
     function trendArrow(value, national) {
         if (value === null || value === undefined || national === null || national === undefined) return '';

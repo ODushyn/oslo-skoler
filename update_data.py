@@ -5,9 +5,11 @@ Daily data refresh. Run by .github/workflows/oppdater-data.yml every night, or b
 
 Checks the open sources whose numbers can change during the school year:
 - Udir's statistics API (Elevundersøkelsen: trivsel, mobbing and the other indicators, NLOD).
-  Udir lists when each table was last updated ("OppdatertDatoTid"); the tables are downloaded
-  again only when that date is newer than at the last check, so Udir is not asked for the full
-  tables every day.
+  Udir lists when each table was last updated ("OppdatertDatoTid") and when that update is
+  published ("PubliseresDatoTid"); the tables are downloaded again only when the newest published
+  update is newer than at the last check, so Udir is not asked for the full tables every day.
+  Udir often loads a new school year days before it publishes it (in December 2026: updated on
+  2 December, published on 10 December), so an update counts only from its publication date.
 - Nasjonalt skoleregister (NSR, NLOD): downloaded every day. It is small and changes often
   (new and closed schools, owner type).
 When a source has changed, create_map.py and school_details.py rebuild the site data, and site_pages.py
@@ -47,15 +49,28 @@ def file_hash(path):
     return hashlib.sha256(path.read_bytes()).hexdigest() if path.exists() else None
 
 
-def udir_updated():
-    """The newest "OppdatertDatoTid" of the Elevundersøkelsen tables, as listed by Udir."""
+def published_version(table, now):
+    """When the table's newest update can be seen: its publication time once that has passed.
+    While the publication time is still ahead, the data served is the earlier version, so the
+    check waits; when the time passes the value changes and the tables are downloaded again."""
+    updated, published = table['OppdatertDatoTid'], table.get('PubliseresDatoTid')
+    if not published or published <= updated:
+        return updated
+    return published if published <= now else None
+
+
+def udir_updated(now=None):
+    """The newest published update of the Elevundersøkelsen tables, as listed by Udir.
+    Udir's times are Norwegian local time without a zone; comparing with UTC only delays by an hour or two."""
+    now = now or datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None).isoformat()
     request = urllib.request.Request(UDIR_TABLES, headers={'User-Agent': USER_AGENT})
     with urllib.request.urlopen(request, timeout=60) as response:
         tables = json.load(response)
-    dates = [t['OppdatertDatoTid'] for t in tables if t['EksportID'] in ELEVUNDERSOKELSEN_TABLES]
-    if len(dates) != len(ELEVUNDERSOKELSEN_TABLES):
+    tables = [t for t in tables if t['EksportID'] in ELEVUNDERSOKELSEN_TABLES]
+    if len(tables) != len(ELEVUNDERSOKELSEN_TABLES):
         raise RuntimeError('Udir no longer lists the Elevundersøkelsen tables')
-    return max(dates)
+    versions = [v for v in (published_version(t, now) for t in tables) if v]
+    return max(versions) if versions else None
 
 
 def main():
@@ -70,7 +85,7 @@ def main():
 
     try:
         updated = udir_updated()
-        if updated != sources.get('elevundersokelsenUdir'):
+        if updated and updated != sources.get('elevundersokelsenUdir'):
             run('elevundersokelsen.py', '--refresh', '--indicators')
             sources['elevundersokelsenUdir'] = updated
             sources['elevundersokelsen'] = updated[:10]
