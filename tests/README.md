@@ -3,7 +3,7 @@
 Nothing to install: Python 3.12 (standard library only) and Node 20 or newer. Run from the repository root.
 
 ```sh
-python3 -m unittest discover -s tests -v   # Python unit tests (skolekretser, gsi, elevundersokelsen)
+python3 -m unittest discover -s tests -v   # Python unit tests (skolekretser, gsi, elevundersokelsen, update_data)
 node --test tests/js/*.test.mjs            # JavaScript unit tests (static/js/shared.js)
 python3 tests/check_data.py                # sanity checks on the built data, also runs check_i18n.py
 ```
