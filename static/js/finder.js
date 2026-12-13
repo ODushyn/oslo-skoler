@@ -136,6 +136,11 @@ const Finder = (() => {
 
         // Remember the whole view when leaving the page, so "Tilbake" on a school page returns to it
         window.addEventListener('pagehide', saveView);
+        // A language link opens this page again in another language: the same search and list, not the start
+        document.addEventListener('click', event => {
+            if (!event.target.closest('a[data-lang-keep]')) return;
+            try { sessionStorage.setItem(RETURN_KEY, '1'); } catch (_) { /* storage blocked */ }
+        }, true);
 
         const sharedSchool = fromUrl.school && entryFor(fromUrl.school);
         const savedView = returningView();
@@ -1628,11 +1633,37 @@ const Finder = (() => {
             : `${formatDistance(meters)} · ${t('ca. {minutes} min å gå', { minutes: walk.minutes })}`;
     }
 
-    // Jump to a school without animation and open its popup once the marker is on the map
+    // Jump to a school without animation and open its popup once the marker is on the map.
+    // Up to 960 px the big map waits out of sight (styles.css), and so does a folded map on wider screens. A popup
+    // on a hidden map pans the school out of its view, and the list (the schools in that view) lost the school or
+    // was empty. So the school gets the small map at the top of the list there, as after a pick from the name
+    // search on phones (showSchool); a folded map on a wide screen opens, since the link is for this school.
+    const mapOutOfSight = window.matchMedia('(max-width: 960px)');
     function openSchoolAt(entry) {
         leaveStart();
+        if (!mapOutOfSight.matches && !mapOpen) setMapOpen(true, false);
         map.setView([entry.school.lat, entry.school.lng], 15, { animate: false });
-        cluster.zoomToShowLayer(entry.marker, () => entry.marker.openPopup());
+        cluster.zoomToShowLayer(entry.marker, () => {
+            if (mapOutOfSight.matches) openMiniMap(document.querySelector('.results-head'), entry, { popup: true });
+            else entry.marker.openPopup();
+            // Only now is the list the one for this school (leaveStart and the zoom draw it first): screen readers
+            // hear the school and that count, and keyboard users start at the list, not at the top of the page
+            announceList = false;
+            const say = () => {
+                el('listStatus').textContent = `${t('{name} vises på kartet', { name: entry.school.name })}. ${el('resultsTitle').textContent}`;
+            };
+            say();
+            // The map may still move on its own (the popup pans to fit, the layout settles, up to seconds later), and
+            // the list is drawn again: say that count instead, until the user does anything
+            map.on('moveend', say);
+            const USER = ['pointerdown', 'keydown', 'wheel'];
+            const stop = () => {
+                map.off('moveend', say);
+                USER.forEach(type => document.removeEventListener(type, stop, true));
+            };
+            USER.forEach(type => document.addEventListener(type, stop, true));
+            el('resultsTitle').focus({ preventScroll: true });
+        });
     }
 
     // Zoom to a school (from the list or the name search). If the filters hide it,

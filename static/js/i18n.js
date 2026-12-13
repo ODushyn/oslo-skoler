@@ -767,6 +767,7 @@ const I18N = (() => {
         "Ja, godta": "Yes, accept",
         "Nei takk": "No thanks",
         "Endre valg for statistikk": "Change my choice for statistics",
+        "{name} vises på kartet": "{name} is shown on the map",
         "Fargene": "Colours",
         "Fargene på kartet": "Colours on the map",
         "Fargene viser resultater på nasjonale prøver": "The colours show national test results",

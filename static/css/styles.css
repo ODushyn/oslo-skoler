@@ -3583,6 +3583,11 @@ body.has-page-feedback {
     .map-page__top {
         grid-template-columns: minmax(0, 1fr) auto;
     }
+
+    /* The search fills the top row here, so the upper left controls ("Fargene") go under it, not behind it */
+    .map-page__main .leaflet-top.leaflet-left {
+        top: calc(3rem + var(--ds-size-3));
+    }
 }
 
 .map-page__top > * {
@@ -5473,7 +5478,9 @@ html[data-contrast="hoy"] :is(.display-panel__note) { color: #1e2b3c; }
 .stat-row__words--good { background: var(--ds-color-success-surface-tinted); color: var(--ds-color-success-text-default); }
 .stat-row__words--bad { background: var(--ds-color-warning-surface-tinted); color: var(--ds-color-warning-text-default); }
 .stat-row__words--neutral { background: var(--ds-color-neutral-surface-tinted); color: var(--ds-color-neutral-text-default); }
-.stat-row__body { display: grid; gap: var(--ds-size-2); }
+/* minmax(0, 1fr): without it the column grows to the widest table or dot plot, and on a phone the open panel
+   is cut off at the right instead of the table scrolling in its .table-scroll */
+.stat-row__body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ds-size-2); }
 .stat-row__body > .school-stat__compare,
 .stat-row__body > .school-stat__text,
 .stat-row__body > .school-stat__source { display: block; color: var(--ds-color-neutral-text-subtle); font-size: var(--sk-text-xs); }
