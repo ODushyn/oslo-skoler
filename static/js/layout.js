@@ -193,6 +193,17 @@
     document.addEventListener('savedschools', updateSavedCount);
     window.addEventListener('storage', event => { if (event.key === 'skolekartet.lagrede') updateSavedCount(); });
 
+    // «Visning» from «Meny»: the menu closes, so the two are not open on top of each other. Opened from inside the
+    // menu, the panel would be the menu's child and close with it, so the menu closes first and the panel opens then
+    document.addEventListener('click', event => {
+        const button = event.target.closest && event.target.closest('#siteMenu [popovertarget="displayMenu"]');
+        const panel = document.getElementById('displayMenu');
+        if (!button || !panel || !panel.showPopover) return;
+        event.preventDefault();
+        document.getElementById('siteMenu').hidePopover();
+        panel.showPopover();
+    });
+
     // Dialogs and confirmations (Figma section I), on every page
     const dialogs = document.createElement('script');
     dialogs.src = `${typeof I18N !== 'undefined' ? I18N.url('static/js/dialogs.js') : 'static/js/dialogs.js'}?v=15`;
