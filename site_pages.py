@@ -20,7 +20,7 @@ The pages say only what the data says. Titles and descriptions are neutral (no n
 does not show "mobbing 12 %" without its context; the numbers are on the page, next to the national
 figure. Kommune lists are in alphabetical order, not a ranking. A file is written only when its content
 has changed, and pages of schools that are gone are removed, so the nightly refresh commits only what is new.
-When a school's page address changes (Udir renamed it), its old address keeps a small page that sends the
+When a school's page address changes (Udir renamed it, or it moved to another kommune), its old address keeps a small page that sends the
 visitor on to the new one (cached-data/page-addresses.json remembers every address published).
 """
 import heapq
@@ -453,7 +453,7 @@ def redirect_page(target):
     <meta http-equiv="refresh" content="0; url=/{esc(target)}" />
 </head>
 <body>
-    <p>Skolen har fått nytt navn, og siden har flyttet: <a href="/{esc(target)}">{esc(url)}</a></p>
+    <p>Siden om skolen har fått ny adresse: <a href="/{esc(target)}">{esc(url)}</a></p>
 </body>
 </html>
 """

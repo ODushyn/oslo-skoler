@@ -13,8 +13,9 @@ Checks the open sources whose numbers can change during the school year:
 - Nasjonalt skoleregister (NSR, NLOD): downloaded every day. It is small and changes often
   (new and closed schools, owner type).
 - GSI (lærertetthet, pupils, forsterket norsk; Udir's statistics portal, NLOD): new numbers once a
-  year, in December. Udir's list of school years in the lærertetthet report is checked; the reports
-  are downloaded again only when it has a year the cache does not have yet.
+  year, in December. Udir's list of school years in the lærertetthet report is checked. When it has a
+  new year, the reports are downloaded every night for 14 days, because Udir can load the numbers
+  in more than one step (as with Elevundersøkelsen in 2026); after that they are not asked for again.
 When a source has changed, create_map.py and school_details.py rebuild the site data, and site_pages.py
 the pages for search engines under skoler/ and sitemap.xml.
 
@@ -42,6 +43,7 @@ ELEVUNDERSOKELSEN_TABLES = (148, 150)   # EUG - Indikator, EUG - Mobbing
 NSR_CACHE = Path('cached-data/nsr-skoler.json')
 STATUS_FILE = Path('static/js/data-status.json')
 USER_AGENT = 'skolekartet.no data refresh'
+GSI_RECHECK_DAYS = 14   # nights the GSI reports are downloaded again after a new year shows up
 
 
 def run(*args):
@@ -77,6 +79,20 @@ def udir_updated(now=None):
     return max(versions) if versions else None
 
 
+def gsi_due(newest, cached, sources, today):
+    """True when the GSI reports must be downloaded tonight. Remembers in sources the newest year
+    Udir lists ("gsiYear") and the day it was first seen ("gsiSeen"); the reports are downloaded
+    every night until GSI_RECHECK_DAYS have passed since then. A year that is already in the
+    cache when the check first runs does not start the period."""
+    if newest != sources.get('gsiYear'):
+        sources['gsiYear'] = newest
+        sources['gsiSeen'] = today if newest > cached else None
+    seen = sources.get('gsiSeen')
+    if not seen:
+        return False
+    return (datetime.date.fromisoformat(today) - datetime.date.fromisoformat(seen)).days < GSI_RECHECK_DAYS
+
+
 def main():
     parser = argparse.ArgumentParser(description='Check the open sources and rebuild the site data when they change.')
     parser.add_argument('--rebuild', action='store_true', help='rebuild the site data even when nothing changed')
@@ -101,10 +117,12 @@ def main():
         cache = gsi.load_cache() or {}
         cached = max(cache.get('national', {}).get('laerertetthet', {}) or [''])
         newest = gsi.newest_year()
-        if newest > cached:
+        if gsi_due(newest, cached, sources, today):
+            before = file_hash(gsi.CACHE_FILE)
             run('gsi.py', '--refresh')
-            sources['gsi'] = newest
-            changed.append(f'GSI {newest}')
+            if file_hash(gsi.CACHE_FILE) != before:
+                sources['gsi'] = today
+                changed.append(f'GSI {newest}')
     except Exception as error:
         failed.append(f'GSI: {error}')
 

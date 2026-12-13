@@ -100,8 +100,9 @@ with "Run workflow". It checks the sources whose numbers can change during the y
 
 - **Elevundersøkelsen** (Udir's statistics API): the tables are downloaded again only when Udir's newest
   published update of table 148 or 150 (`PubliseresDatoTid`, once it has passed) is newer than at the last check.
-- **GSI**: downloaded again (`gsi.py --refresh`) when Udir's lærertetthet report lists a school year the
-  cache does not have yet (new numbers each December).
+- **GSI**: when Udir's lærertetthet report lists a new school year (new numbers each December), downloaded
+  again (`gsi.py --refresh`) every night for 14 days, because Udir can load the numbers in more than one step.
+  `data-status.json` keeps the year (`gsiYear`) and the day it was first seen (`gsiSeen`).
 - **Nasjonalt skoleregister**: downloaded every night (`nsr.py --refresh`).
 
 When a source has changed, it runs `create_map.py`, `school_details.py` and `site_pages.py`.
