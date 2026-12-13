@@ -3,8 +3,8 @@
 // the colours actually drawn come from Designsystemet tokens, see the --score-* classes in styles.css.
 const SCORE_CATEGORY_BY_COLOR = {
     '#d73027': 'very-low',   // < 45            -> danger
-    '#fc8d59': 'low',        // 45 – 49.31      -> warning
-    '#91cf60': 'high',       // 49.31 – 55      -> light success
+    '#fc8d59': 'low',        // 45 – 49.26      -> warning
+    '#91cf60': 'high',       // 49.26 – 55      -> light success
     '#1a9850': 'very-high',  // >= 55           -> success
     '#999999': 'none'        // no data         -> neutral
 };

@@ -20,6 +20,8 @@ The pages say only what the data says. Titles and descriptions are neutral (no n
 does not show "mobbing 12 %" without its context; the numbers are on the page, next to the national
 figure. Kommune lists are in alphabetical order, not a ranking. A file is written only when its content
 has changed, and pages of schools that are gone are removed, so the nightly refresh commits only what is new.
+When a school's page address changes (Udir renamed it), its old address keeps a small page that sends the
+visitor on to the new one (cached-data/page-addresses.json remembers every address published).
 """
 import heapq
 import html
@@ -39,6 +41,9 @@ NATIONAL_FILE = Path('static/js/landssnitt.json')
 KOMMUNE_FILE = Path('static/js/kommunesnitt.json')
 TEMPLATE = Path('skole.html')
 SITEMAP = Path('sitemap.xml')
+# Every school page address ever published -> the school's orgnr. When Udir renames a school its page gets
+# a new address; the old one then becomes a small page that sends visitors and search engines on to it.
+ADDRESSES = Path('cached-data/page-addresses.json')
 OG_IMAGE = SITE + 'static/img/og-skolekartet.png'
 OG_IMAGE_ALT = 'Skolekartet – finn skole og se nasjonale prøver, trivsel og skolekrets på kart'  # as on index.html
 WEBSITE_ID = SITE + '#website'  # the WebSite node in index.html's JSON-LD
@@ -435,6 +440,35 @@ def sitemap(entries):
             + '\n'.join(kept + new) + '\n</urlset>\n')
 
 
+def redirect_page(target):
+    """A page at a school's old address that sends the visitor to its current one (GitHub Pages has no server redirects)."""
+    url = SITE + target
+    return f"""<!DOCTYPE html>
+<html lang="nb">
+<head>
+    <meta charset="utf-8" />
+    <title>Siden har flyttet | Skolekartet</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="{esc(url)}" />
+    <meta http-equiv="refresh" content="0; url=/{esc(target)}" />
+</head>
+<body>
+    <p>Skolen har fått nytt navn, og siden har flyttet: <a href="/{esc(target)}">{esc(url)}</a></p>
+</body>
+</html>
+"""
+
+
+def redirects(schools):
+    """Old page address -> current one, for schools whose page address has changed. Updates ADDRESSES."""
+    known = json.loads(ADDRESSES.read_text(encoding='utf-8')) if ADDRESSES.exists() else {}
+    current = {s['page']: s['orgnr'] for s in schools if s.get('orgnr')}
+    page_of = {orgnr: page for page, orgnr in current.items()}
+    known.update(current)
+    ADDRESSES.write_text(json.dumps(dict(sorted(known.items())), ensure_ascii=False, indent=0) + '\n', encoding='utf-8')
+    return {old: page_of[orgnr] for old, orgnr in known.items() if old not in current and orgnr in page_of}
+
+
 def write(path, text, written):
     path = Path(path)
     written.add(path.resolve())
@@ -483,6 +517,11 @@ def main():
     kommuner = sorted(((k, len(v)) for k, v in by_kommune.items()), key=lambda item: nb_order(item[0]))
     changed += write(OUT_DIR / 'index.html', index_page(kommuner, data), written)
 
+    # Old addresses of schools that have a new one
+    moved = redirects(schools)
+    for old, target in moved.items():
+        changed += write(old + '.html', redirect_page(target), written)
+
     # Pages of schools or kommuner that are no longer in the data
     removed = 0
     for file in OUT_DIR.rglob('*.html'):
@@ -497,7 +536,8 @@ def main():
     site_entries = ([('skoler/', newest)] + [(kommune_path(k), kommune_dates[k]) for k, _ in kommuner]
                     + sorted((p, d) for p, d in entries))
     changed += write(SITEMAP, sitemap([(p, d or newest) for p, d in site_entries]), written)
-    print(f'{len(pages)} school pages, {len(by_kommune)} kommune pages: {changed} files written, {removed} removed')
+    print(f'{len(pages)} school pages, {len(by_kommune)} kommune pages, {len(moved)} moved addresses: '
+          f'{changed} files written, {removed} removed')
 
 
 if __name__ == '__main__':
