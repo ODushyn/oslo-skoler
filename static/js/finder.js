@@ -1861,14 +1861,15 @@ const Finder = (() => {
             const item = event.detail;
             if (!item) return;
 
-            if (item.isConnected) {          // the current address was removed (clear button)
-                unselectAddress(suggestion);
-                return;
-            }
-
+            // «Din posisjon» is the one place to use the position: checked first, so it always runs
             if (item.value === 'locate') {
                 list.innerHTML = '';
                 locate();
+                return;
+            }
+
+            if (item.isConnected) {          // the current address was removed (clear button)
+                unselectAddress(suggestion);
                 return;
             }
 
@@ -1903,8 +1904,6 @@ const Finder = (() => {
     }
 
     function bindLocate() {
-        el('locateButton').hidden = !canLocate();
-        el('locateButton').addEventListener('click', locate);
         addMapTools();
     }
 
