@@ -20412,8 +20412,8 @@
 },
 {
 "orgnr": "920365426",
-"navn": "Tiltrekning Datter AS",
-"fulltNavn": "Tiltrekning Datter AS",
+"navn": "Hypopressiv Trening Norge AS",
+"fulltNavn": "Hypopressiv Trening Norge AS",
 "kommunenummer": "0301",
 "aktiv": true,
 "grunnskole": false,
@@ -36875,6 +36875,16 @@
 "navn": "Oppogfram AS",
 "fulltNavn": "Oppogfram AS",
 "kommunenummer": "3201",
+"aktiv": true,
+"grunnskole": false,
+"privat": true,
+"offentlig": false
+},
+{
+"orgnr": "937096410",
+"navn": "Vik Active Holdings AS",
+"fulltNavn": "Vik Active Holdings AS",
+"kommunenummer": "4601",
 "aktiv": true,
 "grunnskole": false,
 "privat": true,
