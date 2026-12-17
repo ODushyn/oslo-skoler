@@ -36285,7 +36285,7 @@
 "navn": "Nina Lægreid AS",
 "fulltNavn": "Nina Lægreid AS",
 "kommunenummer": "4640",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -38515,6 +38515,36 @@
 "navn": "House Of Balance AS",
 "fulltNavn": "House Of Balance AS",
 "kommunenummer": "0301",
+"aktiv": true,
+"grunnskole": false,
+"privat": true,
+"offentlig": false
+},
+{
+"orgnr": "939053727",
+"navn": "Kk Sportsinvest AS",
+"fulltNavn": "Kk Sportsinvest AS",
+"kommunenummer": "4626",
+"aktiv": true,
+"grunnskole": false,
+"privat": true,
+"offentlig": false
+},
+{
+"orgnr": "939064443",
+"navn": "Fcn Holding AS",
+"fulltNavn": "Fcn Holding AS",
+"kommunenummer": "0301",
+"aktiv": true,
+"grunnskole": false,
+"privat": true,
+"offentlig": false
+},
+{
+"orgnr": "939105670",
+"navn": "Nysikt AS",
+"fulltNavn": "Nysikt AS",
+"kommunenummer": "1833",
 "aktiv": true,
 "grunnskole": false,
 "privat": true,
@@ -102145,7 +102175,7 @@
 "navn": "Bibelskolen Link",
 "fulltNavn": "Bibelskolen Link",
 "kommunenummer": "1103",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
