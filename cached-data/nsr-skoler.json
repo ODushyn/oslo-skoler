@@ -13232,8 +13232,8 @@
 },
 {
 "orgnr": "914169445",
-"navn": "Trondheim kommune Mestring og Inkludering, dagskolen",
-"fulltNavn": "Trondheim kommune Mestring og Inkludering, dagskolen",
+"navn": "Trondheim kommune Enhet for Ppt og Pedagogiske Fagtjenester dagskolen",
+"fulltNavn": "Trondheim kommune Enhet for Ppt og Pedagogiske Fagtjenester dagskolen",
 "kommunenummer": "5001",
 "aktiv": true,
 "grunnskole": true,
@@ -19902,8 +19902,8 @@
 },
 {
 "orgnr": "919931795",
-"navn": "Moovit AS",
-"fulltNavn": "Moovit AS",
+"navn": "Moovit",
+"fulltNavn": "Moovit",
 "kommunenummer": "0301",
 "aktiv": true,
 "grunnskole": false,
@@ -33065,7 +33065,7 @@
 "navn": "Activate U AS",
 "fulltNavn": "Activate U AS",
 "kommunenummer": "1149",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -38521,6 +38521,16 @@
 "offentlig": false
 },
 {
+"orgnr": "939048642",
+"navn": "Stiftelsen Bjørgvin montessoriskole",
+"fulltNavn": "Stiftelsen Bjørgvin montessoriskole",
+"kommunenummer": "4601",
+"aktiv": true,
+"grunnskole": false,
+"privat": true,
+"offentlig": false
+},
+{
 "orgnr": "939053727",
 "navn": "Kk Sportsinvest AS",
 "fulltNavn": "Kk Sportsinvest AS",
@@ -38545,6 +38555,16 @@
 "navn": "Nysikt AS",
 "fulltNavn": "Nysikt AS",
 "kommunenummer": "1833",
+"aktiv": true,
+"grunnskole": false,
+"privat": true,
+"offentlig": false
+},
+{
+"orgnr": "939132759",
+"navn": "Jill Stewart Pilates AS",
+"fulltNavn": "Jill Stewart Pilates AS",
+"kommunenummer": "1103",
 "aktiv": true,
 "grunnskole": false,
 "privat": true,
@@ -56102,8 +56122,8 @@
 },
 {
 "orgnr": "974621053",
-"navn": "Sortland videregående skole avd Sortland",
-"fulltNavn": "Sortland videregående skole avd Sortland",
+"navn": "Sortland videregående skole",
+"fulltNavn": "Sortland videregående skole",
 "kommunenummer": "1870",
 "aktiv": true,
 "grunnskole": false,
@@ -79915,7 +79935,7 @@
 "navn": "Gjøvik læringssenter - omsorgssenter",
 "fulltNavn": "Gjøvik læringssenter - omsorgssenter",
 "kommunenummer": "3407",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": true,
 "privat": false,
 "offentlig": true
@@ -91905,7 +91925,7 @@
 "navn": "Hald Internasjonale skole AS",
 "fulltNavn": "Hald Internasjonale skole AS",
 "kommunenummer": "4205",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -101994,7 +102014,7 @@
 "orgnr": "996639924",
 "navn": "Den Norske skolen i Kenya",
 "fulltNavn": "Den Norske skolen i Kenya",
-"kommunenummer": "0301",
+"kommunenummer": "2599",
 "aktiv": true,
 "grunnskole": true,
 "privat": true,
