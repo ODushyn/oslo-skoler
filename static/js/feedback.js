@@ -53,6 +53,19 @@ async function handleFeedbackSubmit(event) {
     }
 }
 
+// From «Meld fra om feil» on a school page (?tema=feil&skole=…): that topic is chosen, and the school's
+// name goes with the message, so the person does not have to write it
+const fromPage = new URLSearchParams(location.search);
+if (fromPage.get('tema') === 'feil') document.getElementById('topicError').checked = true;
+const schoolName = (fromPage.get('skole') || '').slice(0, 120);
+if (schoolName) {
+    const field = document.createElement('input');
+    field.type = 'hidden';
+    field.name = 'skole';
+    field.value = schoolName;
+    document.getElementById('feedbackForm').appendChild(field);
+}
+
 // The link in the error summary puts the cursor in the field
 document.querySelector('#feedbackErrors a').addEventListener('click', event => {
     event.preventDefault();

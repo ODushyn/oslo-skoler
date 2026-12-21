@@ -216,7 +216,7 @@
                 <p class="school-banner__kicker">${[
                     // «Barneskole», not «Barneskole (5. trinn)»: the trinn follow in this line
                     escapeHtml(t(otherLevel ? 'Barne- og ungdomsskole' : school.schoolType === 'barneskole' ? 'Barneskole' : 'Ungdomsskole')),
-                    otherLevel ? '1.–10. trinn' : school.schoolType === 'barneskole' ? '1.–7. trinn' : '8.–10. trinn',
+                    t(otherLevel ? '1.–10. trinn' : school.schoolType === 'barneskole' ? '1.–7. trinn' : '8.–10. trinn'),
                     school.eierform ? t(school.eierform === 'privat' ? 'Privat' : 'Offentlig') : null,
                     `<a class="ds-link" href="${I18N.href(`./?kommune=${encodeURIComponent(school.kommune)}`)}">${t('{kommune} kommune', { kommune: escapeHtml(school.kommune) })}</a>`
                 ].filter(Boolean).join(' · ')}</p>
@@ -348,6 +348,7 @@
                     <summary>${t('Mer fra skoleregisteret')}</summary>
                     <div id="registerSections"></div>
                 </details>
+                ${staffHelpHtml()}
             </section>
         </div>
         </div>`;
@@ -737,9 +738,37 @@
             <p class="ds-paragraph school-page__sources" data-size="xs">${t('Kilde:')} <a class="ds-link" href="${escapeHtml(safeUrl(gsi.sourceUrl))}" target="_blank" rel="noopener">${t('Grunnskolens informasjonssystem (GSI), Utdanningsdirektoratet (NLOD)')}</a>.</p>`;
     }
 
+    // Names from Nasjonalt skoleregister are Norwegian; the ones with a translation are shown in the reader's
+    // language (KOSTRA-gruppe has a number at the end), the others as the register has them
+    function registerName(name) {
+        const kostra = /^KOSTRA-gruppe (\d+)$/.exec(name || '');
+        return kostra ? t('KOSTRA-gruppe {number}', { number: kostra[1] }) : t(name);
+    }
+
+    // «Jobber du på skolen?»: where each part of the page comes from, so the school knows where to correct it.
+    // Skolekartet shows what the public sources publish; only the links it gathers itself go through the form.
+    function staffHelpHtml() {
+        const feedback = I18N.href(`tilbakemelding?tema=feil&skole=${encodeURIComponent(school.name)}`);
+        return `
+                <details class="ds-details more-about__item" data-variant="default" id="for-skolen">
+                    <summary>${t('Jobber du på skolen?')}</summary>
+                    <div>
+                        <p class="ds-paragraph" data-size="sm">${t('Skolekartet viser det offentlige kilder publiserer. Rett opplysningene i kilden, så kommer endringen hit ved neste oppdatering.')}</p>
+                        <ul class="ds-list" data-size="sm">
+                            <li>${t('Adresse, telefon, e-post, nettside og elevtall: Nasjonalt skoleregister. Skoleeieren (kommunen) melder endringer.')}</li>
+                            <li>${t('Nasjonale prøver, Elevundersøkelsen og lærertetthet: Utdanningsdirektoratet. Tall Udir ikke publiserer, for eksempel når for få elever svarte, vises ikke.')}</li>
+                            <li>${t('Lenker til mat, SFO, Facebook og Instagram: skolens egen nettside. Legg dem ut der.')}</li>
+                            <li>${t('Bilder: Wikimedia Commons. Et bilde med fri lisens av skolen der kan vises her.')}</li>
+                        </ul>
+                        <p class="ds-paragraph" data-size="sm"><a class="ds-link" href="${feedback}">${t('Meld fra om feil på denne siden')}</a></p>
+                    </div>
+                </details>`;
+    }
+
     // ── Banner: photos, address and links ──────────────────────────────
     function mediaPlaceholder() {
-        return `<div class="school-banner__placeholder">${icon('image')}<span>Foto ikke funnet</span></div>`;
+        // Not «not found» (it read as an error): most schools have no free photo yet, and the school can add one
+        return `<div class="school-banner__placeholder">${icon('image')}<span>${t('Ingen bilde av skolen ennå')}</span></div>`;
     }
 
     function credit(photo) {
@@ -1509,10 +1538,10 @@
         const link = (orgnr, name) => `<a class="ds-link" href="${NSR_PAGE}${encodeURIComponent(orgnr)}" target="_blank" rel="noopener">${escapeHtml(name)}</a>`;
 
         const trinn = [];
-        if (unit.SkoletrinnGSFra && unit.SkoletrinnGSTil) trinn.push(`Grunnskole ${unit.SkoletrinnGSFra}.–${unit.SkoletrinnGSTil}. trinn`);
-        if (unit.SkoletrinnVGSFra && unit.SkoletrinnVGSTil) trinn.push(`Videregående ${unit.SkoletrinnVGSFra}.–${unit.SkoletrinnVGSTil}. trinn`);
+        if (unit.SkoletrinnGSFra && unit.SkoletrinnGSTil) trinn.push(t('Grunnskole {from}.–{to}. trinn', { from: unit.SkoletrinnGSFra, to: unit.SkoletrinnGSTil }));
+        if (unit.SkoletrinnVGSFra && unit.SkoletrinnVGSTil) trinn.push(t('Videregående {from}.–{to}. trinn', { from: unit.SkoletrinnVGSFra, to: unit.SkoletrinnVGSTil }));
         const kommune = unit.Kommune
-            ? `${escapeHtml(unit.Kommune.Navn)} (${escapeHtml(unit.Kommune.Kommunenummer)})${unit.Kommune.Kostragruppe ? `, ${escapeHtml(unit.Kommune.Kostragruppe.Navn)}` : ''}`
+            ? `${escapeHtml(unit.Kommune.Navn)} (${escapeHtml(unit.Kommune.Kommunenummer)})${unit.Kommune.Kostragruppe ? `, ${escapeHtml(registerName(unit.Kommune.Kostragruppe.Navn))}` : ''}`
             : null;
         const godkjenning = unit.PrivatskoleGodkjenning
             ? t('Godkjent etter {law}, status: {status}', { law: escapeHtml(unit.PrivatskoleGodkjenning.Godkjenningslov), status: escapeHtml(unit.PrivatskoleGodkjenning.GodkjentStatusTekst || unit.PrivatskoleGodkjenning.GodkjentStatus) })
@@ -1532,8 +1561,8 @@
                 </details>`;
         };
 
-        const relations = (unit.ForeldreRelasjoner || []).map(r => [escapeHtml(r.Relasjonstype.Navn), link(r.Enhet.Organisasjonsnummer, r.Enhet.Navn)])
-            .concat((unit.BarnRelasjoner || []).map(r => [`${escapeHtml(r.Relasjonstype.Navn)} ${t('(underenhet)')}`, link(r.Enhet.Organisasjonsnummer, r.Enhet.Navn)]));
+        const relations = (unit.ForeldreRelasjoner || []).map(r => [escapeHtml(registerName(r.Relasjonstype.Navn)), link(r.Enhet.Organisasjonsnummer, r.Enhet.Navn)])
+            .concat((unit.BarnRelasjoner || []).map(r => [`${escapeHtml(registerName(r.Relasjonstype.Navn))} ${t('(underenhet)')}`, link(r.Enhet.Organisasjonsnummer, r.Enhet.Navn)]));
 
         // "Om skolen": key figures in columns (label and big number), as in the Røde Kors "nøkkeltall" block,
         // built with Designsystemet type and spacing. The label says what the number is, so there is no line
@@ -1543,7 +1572,7 @@
             // «Trinn» is in the line over the name already
             unit.Elevtall ? { label: 'Elever', value: new Intl.NumberFormat(I18N.locale).format(unit.Elevtall) } : null,
             unit.AntallAnsatte ? { label: 'Ansatte', value: new Intl.NumberFormat(I18N.locale).format(unit.AntallAnsatte) } : null,
-            unit.Maalform ? { label: 'Målform', value: escapeHtml(unit.Maalform.Navn) } : null
+            unit.Maalform ? { label: 'Målform', value: escapeHtml(registerName(unit.Maalform.Navn)) } : null
         ].filter(Boolean);
         const extra = [
             unit.ErSpesialskole ? t('Spesialskole') : null,
@@ -1570,8 +1599,8 @@
             + section('Registeropplysninger', [
                 ['Navn i registeret', escapeHtml(unit.FulltNavn || unit.Navn)],
                 ['Organisasjonsnummer', escapeHtml(unit.Organisasjonsnummer)],
-                ['Organisasjonsform', unit.Organisasjonsform ? escapeHtml(unit.Organisasjonsform.Navn) : null],
-                ['Næringskode', (unit.Naeringskoder || []).map(n => `${escapeHtml(n.Kode)} ${escapeHtml(n.Navn)}`).join('<br>') || null],
+                ['Organisasjonsform', unit.Organisasjonsform ? escapeHtml(registerName(unit.Organisasjonsform.Navn)) : null],
+                ['Næringskode', (unit.Naeringskoder || []).map(n => `${escapeHtml(n.Kode)} ${escapeHtml(registerName(n.Navn))}`).join('<br>') || null],
                 ['Status', status],
                 ['Oppstart', date(unit.OppstartsEllerStiftelsesdato)],
                 ['Sist endret i registeret', date(unit.DatoEndret)]
