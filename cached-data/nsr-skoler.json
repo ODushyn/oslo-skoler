@@ -2175,7 +2175,7 @@
 "navn": "Storhall i Vest AS",
 "fulltNavn": "Storhall i Vest AS",
 "kommunenummer": "4602",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -2195,7 +2195,7 @@
 "navn": "Fornebu montessoriskole AS",
 "fulltNavn": "Fornebu montessoriskole AS",
 "kommunenummer": "3201",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -2275,7 +2275,7 @@
 "navn": "Torgar montessoriskole AS",
 "fulltNavn": "Torgar montessoriskole AS",
 "kommunenummer": "1813",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -2759,6 +2759,16 @@
 "grunnskole": false,
 "privat": false,
 "offentlig": true
+},
+{
+"orgnr": "839143702",
+"navn": "Intimity Coach AS",
+"fulltNavn": "Intimity Coach AS",
+"kommunenummer": "3242",
+"aktiv": true,
+"grunnskole": false,
+"privat": true,
+"offentlig": false
 },
 {
 "orgnr": "871817162",
@@ -13232,8 +13242,8 @@
 },
 {
 "orgnr": "914169445",
-"navn": "Trondheim kommune Mestring og Inkludering, dagskolen",
-"fulltNavn": "Trondheim kommune Mestring og Inkludering, dagskolen",
+"navn": "Trondheim kommune Enhet for Ppt og Pedagogiske Fagtjenester dagskolen",
+"fulltNavn": "Trondheim kommune Enhet for Ppt og Pedagogiske Fagtjenester dagskolen",
 "kommunenummer": "5001",
 "aktiv": true,
 "grunnskole": true,
@@ -14724,7 +14734,7 @@
 "orgnr": "915362060",
 "navn": "Sbk Base AS",
 "fulltNavn": "Sbk Base AS",
-"kommunenummer": "1124",
+"kommunenummer": "1108",
 "aktiv": true,
 "grunnskole": false,
 "privat": true,
@@ -16414,7 +16424,7 @@
 "orgnr": "916759916",
 "navn": "Den Norske skolen Ved Shape",
 "fulltNavn": "Den Norske skolen Ved Shape",
-"kommunenummer": null,
+"kommunenummer": "2599",
 "aktiv": true,
 "grunnskole": true,
 "privat": true,
@@ -16825,7 +16835,7 @@
 "navn": "Judosenteret AS",
 "fulltNavn": "Judosenteret AS",
 "kommunenummer": "4204",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -17595,7 +17605,7 @@
 "navn": "Pole Fit AS",
 "fulltNavn": "Pole Fit AS",
 "kommunenummer": "3440",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -19902,8 +19912,8 @@
 },
 {
 "orgnr": "919931795",
-"navn": "Moovit AS",
-"fulltNavn": "Moovit AS",
+"navn": "Moovit",
+"fulltNavn": "Moovit",
 "kommunenummer": "0301",
 "aktiv": true,
 "grunnskole": false,
@@ -20412,8 +20422,8 @@
 },
 {
 "orgnr": "920365426",
-"navn": "Tiltrekning Datter AS",
-"fulltNavn": "Tiltrekning Datter AS",
+"navn": "Hypopressiv Trening Norge AS",
+"fulltNavn": "Hypopressiv Trening Norge AS",
 "kommunenummer": "0301",
 "aktiv": true,
 "grunnskole": false,
@@ -25605,7 +25615,7 @@
 "navn": "Hevens Consulting AS",
 "fulltNavn": "Hevens Consulting AS",
 "kommunenummer": "3405",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -27995,7 +28005,7 @@
 "navn": "Din Løpetrener AS",
 "fulltNavn": "Din Løpetrener AS",
 "kommunenummer": "3103",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -28005,7 +28015,7 @@
 "navn": "Tsreppen AS",
 "fulltNavn": "Tsreppen AS",
 "kommunenummer": "4227",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -29855,7 +29865,7 @@
 "navn": "Haugen & Mota Capital AS",
 "fulltNavn": "Haugen & Mota Capital AS",
 "kommunenummer": "4601",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -30145,7 +30155,7 @@
 "navn": "Motus Aktivitet AS",
 "fulltNavn": "Motus Aktivitet AS",
 "kommunenummer": "5006",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -30775,7 +30785,7 @@
 "navn": "Bevegdeg AS",
 "fulltNavn": "Bevegdeg AS",
 "kommunenummer": "4003",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -31345,7 +31355,7 @@
 "navn": "Skeivt Kurs- og kompetansesenter AS",
 "fulltNavn": "Skeivt Kurs- og kompetansesenter AS",
 "kommunenummer": "0301",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -31775,7 +31785,7 @@
 "navn": "Eqscan AS",
 "fulltNavn": "Eqscan AS",
 "kommunenummer": "4601",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -31845,7 +31855,7 @@
 "navn": "D.M.Coaching Da",
 "fulltNavn": "D.M.Coaching Da",
 "kommunenummer": "4601",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -31865,7 +31875,7 @@
 "navn": "Apnea Boreal AS",
 "fulltNavn": "Apnea Boreal AS",
 "kommunenummer": "1108",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -31905,7 +31915,7 @@
 "navn": "Dvelop AS",
 "fulltNavn": "Dvelop AS",
 "kommunenummer": "3301",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -31955,7 +31965,7 @@
 "navn": "Nansera Wellness AS",
 "fulltNavn": "Nansera Wellness AS",
 "kommunenummer": "3205",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -32055,7 +32065,7 @@
 "navn": "Kabelvåg Yoga Da",
 "fulltNavn": "Kabelvåg Yoga Da",
 "kommunenummer": "1865",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -32065,7 +32075,7 @@
 "navn": "Bolsbasic AS",
 "fulltNavn": "Bolsbasic AS",
 "kommunenummer": "4026",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -32335,7 +32345,7 @@
 "navn": "So Fitness AS",
 "fulltNavn": "So Fitness AS",
 "kommunenummer": "3907",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -32365,7 +32375,7 @@
 "navn": "Hammerstrøm Bistand Opptreden og Undervisning AS",
 "fulltNavn": "Hammerstrøm Bistand Opptreden og Undervisning AS",
 "kommunenummer": "0301",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -32455,7 +32465,7 @@
 "navn": "Norges Realfagsgymnas AS",
 "fulltNavn": "Norges Realfagsgymnas AS",
 "kommunenummer": "1508",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -32665,7 +32675,7 @@
 "navn": "Equaliski International AS",
 "fulltNavn": "Equaliski International AS",
 "kommunenummer": "3203",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -33065,7 +33075,7 @@
 "navn": "Activate U AS",
 "fulltNavn": "Activate U AS",
 "kommunenummer": "1149",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -34465,7 +34475,7 @@
 "navn": "Atlantis Opplevelser AS",
 "fulltNavn": "Atlantis Opplevelser AS",
 "kommunenummer": "5001",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -36285,7 +36295,7 @@
 "navn": "Nina Lægreid AS",
 "fulltNavn": "Nina Lægreid AS",
 "kommunenummer": "4640",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -36875,6 +36885,16 @@
 "navn": "Oppogfram AS",
 "fulltNavn": "Oppogfram AS",
 "kommunenummer": "3201",
+"aktiv": true,
+"grunnskole": false,
+"privat": true,
+"offentlig": false
+},
+{
+"orgnr": "937096410",
+"navn": "Vik Active Holdings AS",
+"fulltNavn": "Vik Active Holdings AS",
+"kommunenummer": "4601",
 "aktiv": true,
 "grunnskole": false,
 "privat": true,
@@ -38509,6 +38529,66 @@
 "grunnskole": false,
 "privat": true,
 "offentlig": false
+},
+{
+"orgnr": "939048642",
+"navn": "Stiftelsen Bjørgvin montessoriskole",
+"fulltNavn": "Stiftelsen Bjørgvin montessoriskole",
+"kommunenummer": "4601",
+"aktiv": true,
+"grunnskole": false,
+"privat": true,
+"offentlig": false
+},
+{
+"orgnr": "939053727",
+"navn": "Kk Sportsinvest AS",
+"fulltNavn": "Kk Sportsinvest AS",
+"kommunenummer": "4626",
+"aktiv": true,
+"grunnskole": false,
+"privat": true,
+"offentlig": false
+},
+{
+"orgnr": "939064443",
+"navn": "Fcn Holding AS",
+"fulltNavn": "Fcn Holding AS",
+"kommunenummer": "0301",
+"aktiv": true,
+"grunnskole": false,
+"privat": true,
+"offentlig": false
+},
+{
+"orgnr": "939105670",
+"navn": "Nysikt AS",
+"fulltNavn": "Nysikt AS",
+"kommunenummer": "1833",
+"aktiv": true,
+"grunnskole": false,
+"privat": true,
+"offentlig": false
+},
+{
+"orgnr": "939132759",
+"navn": "Jill Stewart Pilates AS",
+"fulltNavn": "Jill Stewart Pilates AS",
+"kommunenummer": "1103",
+"aktiv": true,
+"grunnskole": false,
+"privat": true,
+"offentlig": false
+},
+{
+"orgnr": "939133054",
+"navn": "Prestelandet skole Avdeling Åsebråten",
+"fulltNavn": "Prestelandet skole Avdeling Åsebråten",
+"kommunenummer": "3107",
+"aktiv": true,
+"grunnskole": false,
+"privat": false,
+"offentlig": true
 },
 {
 "orgnr": "970963847",
@@ -56062,8 +56142,8 @@
 },
 {
 "orgnr": "974621053",
-"navn": "Sortland videregående skole avd Sortland",
-"fulltNavn": "Sortland videregående skole avd Sortland",
+"navn": "Sortland videregående skole",
+"fulltNavn": "Sortland videregående skole",
 "kommunenummer": "1870",
 "aktiv": true,
 "grunnskole": false,
@@ -79875,7 +79955,7 @@
 "navn": "Gjøvik læringssenter - omsorgssenter",
 "fulltNavn": "Gjøvik læringssenter - omsorgssenter",
 "kommunenummer": "3407",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": true,
 "privat": false,
 "offentlig": true
@@ -91865,7 +91945,7 @@
 "navn": "Hald Internasjonale skole AS",
 "fulltNavn": "Hald Internasjonale skole AS",
 "kommunenummer": "4205",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -101954,7 +102034,7 @@
 "orgnr": "996639924",
 "navn": "Den Norske skolen i Kenya",
 "fulltNavn": "Den Norske skolen i Kenya",
-"kommunenummer": "0301",
+"kommunenummer": "2599",
 "aktiv": true,
 "grunnskole": true,
 "privat": true,
@@ -102135,7 +102215,7 @@
 "navn": "Bibelskolen Link",
 "fulltNavn": "Bibelskolen Link",
 "kommunenummer": "1103",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -105594,6 +105674,26 @@
 "orgnr": "U90099018",
 "navn": "Den norske skolen i Douentza",
 "fulltNavn": "Den norske skolen i Douentza Mali",
+"kommunenummer": "2599",
+"aktiv": false,
+"grunnskole": false,
+"privat": true,
+"offentlig": false
+},
+{
+"orgnr": "U90099020",
+"navn": "Den Norske Skolen i Brussel",
+"fulltNavn": "Den Norske Skolen i Brussel",
+"kommunenummer": "2599",
+"aktiv": false,
+"grunnskole": false,
+"privat": true,
+"offentlig": false
+},
+{
+"orgnr": "U90099021",
+"navn": "Norskskolen LLC",
+"fulltNavn": "Norskskolen LLC",
 "kommunenummer": "2599",
 "aktiv": false,
 "grunnskole": false,
