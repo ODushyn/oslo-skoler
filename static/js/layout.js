@@ -221,7 +221,11 @@
         if (event.newState === 'open') {
             if (!phone.matches) return;
             if (PANELS.includes(panelStep())) history.replaceState({ ...history.state, panel: panel.id }, '');
-            else history.pushState({ ...(history.state || {}), panel: panel.id }, '');
+            else {
+                // The page under the panel saves what it shows first (finder.js: the list's view)
+                document.dispatchEvent(new Event('skolekartet:step'));
+                history.pushState({ ...(history.state || {}), panel: panel.id }, '');
+            }
         } else if (panelStep() === panel.id && !switchingPanel && !leavingTo) {
             history.back();
         }

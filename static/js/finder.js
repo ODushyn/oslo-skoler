@@ -185,15 +185,26 @@ const Finder = (() => {
     let screensReady = false;
     let screenQuiet = 0;   // while one screen change calls another (the saved schools leave the start), one step
     const screenNow = () => (state.savedOnly ? 'saved' : atStart ? 'start' : 'list');
+    // The step is also in the link: «#liste» on the list (the saved schools have ?lagrede=1, the start nothing).
+    // A browser that loses history.state when Back loads the page again (WebKit) still finds the step this way;
+    // the list's view is then in this tab's storage (LIST_VIEW_KEY). The start and the saved schools keep another
+    // anchor they were opened with (#for-foreldre); the list always has «#liste».
+    const LIST_HASH = '#liste';
+    function stepHash(screen) {
+        if (screen === 'list') return LIST_HASH;
+        return location.hash === LIST_HASH ? '' : location.hash;
+    }
+    const stepUrl = screen => location.pathname + location.search + stepHash(screen);
     function stepTo(screen) {
         if (!screensReady || screenQuiet) return;
         const current = history.state && history.state.screen;
         if (current === screen) return;
         if (current) {
+            stampViewNow();
             history.replaceState({ ...history.state, view: viewNow() }, '');
-            history.pushState({ screen, pushed: true }, '', location.href);
+            history.pushState({ screen, pushed: true }, '', stepUrl(screen));
         }
-        else history.replaceState({ ...(history.state || {}), screen }, '');
+        else history.replaceState({ ...(history.state || {}), screen }, '', stepUrl(screen));
     }
     // The list's step keeps its view while it changes, a moment after the last change (Safari allows about 100
     // history changes in 30 seconds), so back and forward over a reload find the same search
@@ -201,18 +212,26 @@ const Finder = (() => {
     function stampView() {
         if (!screensReady) return;
         clearTimeout(stampTimer);
-        stampTimer = setTimeout(() => {
-            if (history.state && history.state.screen === 'list' && screenNow() === 'list') {
-                history.replaceState({ ...history.state, view: viewNow() }, '');
-            }
-        }, 500);
+        stampTimer = setTimeout(stampViewNow, 500);
+    }
+    // At once, before a panel adds its step on top (the filters here, «Meny» and «Visning» in layout.js, which
+    // sends skolekartet:step): the list's step must have its view, or Back from a page opened from the panel
+    // finds a step without one when the list was shown less than half a second before
+    function stampViewNow() {
+        clearTimeout(stampTimer);
+        if (screensReady && history.state && history.state.screen === 'list' && screenNow() === 'list') {
+            const view = viewNow();
+            history.replaceState({ ...history.state, view }, '');
+            try { sessionStorage.setItem(LIST_VIEW_KEY, JSON.stringify(view)); } catch (_) { /* storage blocked */ }
+        }
     }
     function quietly(change) {
         screenQuiet += 1;
         try { change(); } finally { screenQuiet -= 1; }
     }
     function bindScreens() {
-        history.replaceState({ ...(history.state || {}), screen: screenNow() }, '');
+        document.addEventListener('skolekartet:step', stampViewNow);
+        history.replaceState({ ...(history.state || {}), screen: screenNow() }, '', stepUrl(screenNow()));
         screensReady = true;
         window.addEventListener('popstate', event => {
             const screen = event.state && event.state.screen;
@@ -271,6 +290,7 @@ const Finder = (() => {
     // like the address for the walking time: never in a link.
     const VIEW_KEY = 'skolekartet.kart';
     const RETURN_KEY = 'skolekartet.tilbake';
+    const LIST_VIEW_KEY = 'skolekartet.liste';   // the list step's view, for a step without history.state
 
     function viewNow() {
         const center = map.getCenter();
@@ -296,6 +316,9 @@ const Finder = (() => {
         const view = viewNow();
         try { sessionStorage.setItem(VIEW_KEY, JSON.stringify(view)); } catch (_) { /* storage blocked */ }
         if (history.state && history.state.screen) history.replaceState({ ...history.state, view }, '');
+        if (screenNow() === 'list') {
+            try { sessionStorage.setItem(LIST_VIEW_KEY, JSON.stringify(view)); } catch (_) { /* storage blocked */ }
+        }
     }
 
     // The saved view, when the visitor came back with "Tilbake" or the browser's back button
@@ -304,10 +327,21 @@ const Finder = (() => {
             const navigation = performance.getEntriesByType('navigation')[0];
             // Back from a school page, the browser's back button, or a reload of the page: the same view again (the
             // address is kept in this tab only, never in the link)
-            const back = sessionStorage.getItem(RETURN_KEY) || (navigation && ['back_forward', 'reload'].includes(navigation.type));
+            const fromLanguage = sessionStorage.getItem(RETURN_KEY);
+            const back = fromLanguage || (navigation && ['back_forward', 'reload'].includes(navigation.type));
             sessionStorage.removeItem(RETURN_KEY);
             // A step that was the start stays the start (reloaded, or come back to with the back button)
             if (history.state && history.state.screen === 'start') return null;
+            // Without history.state (WebKit loses it when Back loads the page again) the link tells the step:
+            // «#liste» is the list with its own view, a plain link the start; a language link (RETURN_KEY) keeps
+            // the view it was opened from
+            if (!history.state && navigation && navigation.type === 'back_forward' && !fromLanguage) {
+                if (location.hash === LIST_HASH) {
+                    const list = JSON.parse(sessionStorage.getItem(LIST_VIEW_KEY) || 'null');
+                    return list && Array.isArray(list.center) && typeof list.zoom === 'number' ? list : null;
+                }
+                if (!new URLSearchParams(location.search).has('lagrede')) return null;
+            }
             const view = back && ((history.state && history.state.view) || JSON.parse(sessionStorage.getItem(VIEW_KEY) || 'null'));
             return view && Array.isArray(view.center) && typeof view.zoom === 'number' ? view : null;
         } catch (_) {
@@ -429,7 +463,8 @@ const Finder = (() => {
         if (I18N.translated) params.set('lang', I18N.lang);   // a shared link keeps the language
 
         const query = params.toString();
-        history.replaceState(history.state, '', query ? `?${query}` : location.pathname);
+        // Before the page knows its step (while it loads), the link keeps the hash it came with
+        history.replaceState(history.state, '', (query ? `?${query}` : location.pathname) + (screensReady ? stepHash(screenNow()) : location.hash));
     }
 
     // Put the controls in line with the state (after reading the URL or resetting)
@@ -570,6 +605,7 @@ const Finder = (() => {
         el('filterToggleSticky').setAttribute('aria-expanded', String(open));
         if (open && !dialog.open) {
             dialog.showModal();
+            stampViewNow();
             history.pushState({ ...(history.state || {}), filterPanel: true }, '');
         } else if (!open && dialog.open) {
             dialog.close();
@@ -941,7 +977,7 @@ const Finder = (() => {
             return;
         }
         showFromSaved(savedFrom === 'start' ? 'start' : 'list', true);
-        history.replaceState({ ...(history.state || {}), screen: screenNow() }, '');
+        history.replaceState({ ...(history.state || {}), screen: screenNow() }, '', stepUrl(screenNow()));
     }
 
     function showFromSaved(to, focusSearch = false) {

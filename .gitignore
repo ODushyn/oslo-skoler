@@ -17,3 +17,8 @@ planlegging/
 
 # The photo review page (photo_search.py --review): local only, never published
 review/
+
+# Browser tests (Playwright): packages and reports, made locally
+node_modules/
+test-results/
+playwright-report/

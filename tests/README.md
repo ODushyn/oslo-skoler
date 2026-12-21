@@ -1,6 +1,7 @@
 # Tests
 
-Nothing to install: Python 3.12 (standard library only) and Node 20 or newer. Run from the repository root.
+Python 3.12 (standard library only) and Node 20 or newer. Run from the repository root. Only the browser
+tests need packages (Playwright, below).
 
 ```sh
 python3 -m unittest discover -s tests -v   # Python unit tests (skolekretser, gsi, elevundersokelsen, update_data)
@@ -15,5 +16,27 @@ python3 tests/check_data.py                # sanity checks on the built data, al
   `static/data/skoler/*.json` and `source-data/*.geojson`. It prints every problem and exits 1 when
   there is one. It also fails on test kretser left in the data.
 
-CI (`.github/workflows/ci.yml`) runs all three on every push and pull request. The nightly refresh
+## Browser tests (Playwright)
+
+How the pages move between steps: «Tilbake» and «Frem» on the front page (start, list, saved schools), the
+panels «Meny», «Visning» and the filters, links from «Meny», and links to a part of a school page. They follow
+US-24 and TC-30–TC-37 in `manual/README.md`.
+
+```sh
+npm ci                                    # once: Playwright (package.json)
+npx playwright install chromium webkit    # once: the browsers
+npm run test:e2e                          # all, on iPhone 13 (WebKit), Pixel 7 (Chromium) and a computer
+npx playwright test --project=iphone      # one device
+npx playwright test -g "TC-31"            # one test
+```
+
+- `playwright.config.mjs` starts `dev_server.py` on port 8020 (or uses one already running there).
+- `e2e/helpers.mjs`: the address search (Kartverket) answers with one fixed address, map tiles are not
+  fetched, and the analytics question is answered «no» beforehand. The tests need the CDN scripts.
+- When Back loads the front page again, WebKit gives `history.state` as null (Chromium keeps it). The page
+  then finds its step in the link (`#liste` on the list, `?lagrede=1` on the saved schools, nothing on the
+  start) and the list's view in `sessionStorage`; the iPhone tests cover this.
+- On a failure: `npx playwright show-trace test-results/<test>/trace.zip` shows each step.
+
+CI (`.github/workflows/ci.yml`) runs all three on every push and pull request, and the browser tests in their own job. The nightly refresh
 (`oppdater-data.yml`) runs `check_data.py` after rebuilding and does not commit when it fails.
