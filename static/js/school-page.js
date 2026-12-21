@@ -355,7 +355,9 @@
 
     showMap(school);
     bindToc();
-    openFoldedTarget(location.hash);
+    // Back or forward to the page: the browser puts back where the reader was, so no jump to the anchor
+    const cameBack = (performance.getEntriesByType('navigation')[0] || {}).type === 'back_forward';
+    openFoldedTarget(location.hash, !cameBack);
     renderWalk(rememberedAddress());
     labelParts();
     new MutationObserver(() => requestAnimationFrame(labelParts)).observe(root, { childList: true, subtree: true });
@@ -595,10 +597,28 @@
     }
 
     // A link to a folded part («#mat», «#registeret») opens it first, then the browser scrolls to it
-    function openFoldedTarget(hash) {
+    function openFoldedTarget(hash, scroll = false) {
         if (!hash || hash.length < 2) return;
         const target = document.getElementById(decodeURIComponent(hash.slice(1)));
         for (let node = target; node; node = node.parentElement) if (node.tagName === 'DETAILS') node.open = true;
+        if (scroll && target) scrollToTarget(target);
+    }
+
+    // A link to a part of the page from elsewhere (#kart, #for-skolen, #registeret): the page is drawn by this
+    // script, after the browser has looked for the part, and a folded part was closed then; so the page scrolls
+    // there itself. The parts above fill in as their data arrives, so it scrolls again when the page grows, for
+    // a few seconds or until the reader scrolls.
+    function scrollToTarget(target) {
+        const go = () => target.scrollIntoView({ block: 'start' });
+        requestAnimationFrame(go);
+        const grown = new ResizeObserver(() => requestAnimationFrame(go));
+        const stop = () => {
+            grown.disconnect();
+            ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(type => window.removeEventListener(type, stop));
+        };
+        ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(type => window.addEventListener(type, stop, { passive: true }));
+        grown.observe(root);
+        setTimeout(stop, 4000);
     }
     document.addEventListener('click', event => {
         const link = event.target.closest('#schoolPage a[href^="#"]');
