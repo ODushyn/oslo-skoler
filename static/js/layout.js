@@ -200,8 +200,48 @@
         const panel = document.getElementById('displayMenu');
         if (!button || !panel || !panel.showPopover) return;
         event.preventDefault();
+        switchingPanel = true;
         document.getElementById('siteMenu').hidePopover();
+        switchingPanel = false;
         panel.showPopover();
+    });
+
+    // Phones: «Meny» and «Visning» cover the page like a screen of their own, so the back button or gesture closes
+    // them instead of leaving the page (as the filter panel does on the map page). An open panel is a step in the
+    // history; closed any other way (its button, Esc, a tap outside), the step is taken back. «Visning» opened from
+    // «Meny» takes over the menu's step. A link in the panel first takes the step back, then opens.
+    const PANELS = ['siteMenu', 'displayMenu'];
+    const phone = window.matchMedia('(max-width: 640px)');
+    let switchingPanel = false;
+    let leavingTo = null;
+    const panelStep = () => history.state && history.state.panel;
+    document.addEventListener('beforetoggle', event => {
+        const panel = event.target;
+        if (!PANELS.includes(panel.id)) return;
+        if (event.newState === 'open') {
+            if (!phone.matches) return;
+            if (PANELS.includes(panelStep())) history.replaceState({ ...history.state, panel: panel.id }, '');
+            else history.pushState({ ...(history.state || {}), panel: panel.id }, '');
+        } else if (panelStep() === panel.id && !switchingPanel && !leavingTo) {
+            history.back();
+        }
+    }, true);
+    window.addEventListener('popstate', () => {
+        PANELS.forEach(id => {
+            const panel = document.getElementById(id);
+            if (panel && panel.matches(':popover-open') && panelStep() !== id) panel.hidePopover();
+        });
+    });
+    document.addEventListener('click', event => {
+        const link = event.target.closest && event.target.closest('a[href]');
+        const panel = link && link.closest(PANELS.map(id => `#${id}`).join(','));
+        if (!panel || panelStep() !== panel.id || link.target || event.defaultPrevented
+            || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        // The new page takes the place of the panel's step: Back from it returns to the page under the panel.
+        // (Back first and then the link makes Chrome replace the page under the panel, so Back skips it.)
+        event.preventDefault();
+        leavingTo = link.href;
+        location.replace(link.href);
     });
 
     // Dialogs and confirmations (Figma section I), on every page
