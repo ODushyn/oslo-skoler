@@ -5,18 +5,17 @@ import { prepare, openStartWithList, searchAddress, openSaved, screen, resultsTi
 
 const phone = testInfo => testInfo.project.name !== 'desktop';
 
-// Playwright's WebKit gives history.state as null when Back loads a page again (Chromium keeps it), so the
-// page cannot tell its step. Real Safari usually keeps the page in its back-forward cache, where this does
-// not happen; check these steps on an iPhone (tests/manual/README.md, round 6) before relying on them.
-const WEBKIT_STATE = 'WebKit in Playwright loses history.state when Back loads the page again; check on an iPhone';
 
 test('TC-30: søk → Tilbake gir start, Frem gir listen med adressen, uten adressen i lenken', async ({ page }) => {
     const title = await openStartWithList(page);
+    // Only the step is in the link («#liste»), never the address
     expect(new URL(page.url()).search).toBe('');
+    expect(new URL(page.url()).hash).toBe('#liste');
 
     await page.goBack();
     await expect(startHint(page)).toBeVisible();
     await expect.poll(() => screen(page)).toBe('start');
+    expect(new URL(page.url()).hash).toBe('');
 
     await page.goForward();
     await expect(resultsTitle(page)).toHaveText(title);
@@ -35,9 +34,9 @@ test('TC-30: Tilbake fra start etter søket går ut av forsiden', async ({ page 
     await expect(page).toHaveURL(/\/om-skolekartet$/);
 });
 
-test('TC-31: Lagrede skoler → Tilbake gir den samme listen', async ({ page, browserName }, testInfo) => {
+test('TC-31: Lagrede skoler → Tilbake gir den samme listen', async ({ page }, testInfo) => {
     // On a phone «Lagrede skoler» is a link in «Meny» that loads the page, so Back loads the list again
-    test.fixme(browserName === 'webkit' && phone(testInfo), WEBKIT_STATE);
+    // (WebKit then has no history.state: the step is found from «#liste» in the link)
     const title = await openStartWithList(page);
     await openSaved(page);
 
@@ -60,8 +59,7 @@ test('TC-32: en skole fra listen → Tilbake gir listen og samme plass i den', a
     await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(before - 200);
 });
 
-test('TC-31 etter TC-32: Lagrede → Tilbake etter en skoleside gir fortsatt hele listen (F31)', async ({ page, browserName }, testInfo) => {
-    test.fixme(browserName === 'webkit' && phone(testInfo), WEBKIT_STATE);
+test('TC-31 etter TC-32: Lagrede → Tilbake etter en skoleside gir fortsatt hele listen (F31)', async ({ page }, testInfo) => {
     const title = await openStartWithList(page);
     await page.locator('#schoolList .school-card__name[href]').first().click();
     await expect(page).toHaveURL(/\/skoler\//);
@@ -102,7 +100,7 @@ test('TC-34: Meny og Visning lukkes med Tilbake på telefon og legger ikke til s
         await page.goBack();
         await expect(page.locator('#siteMenu')).toBeHidden();
         await expect(resultsTitle(page)).toHaveText(title);
-        await expect(page).toHaveURL(/\/$/);
+        await expect(page).toHaveURL(/\/#liste$/);
 
         // Visning from the menu: one step for the panel, and Tilbake closes it
         await page.locator('.site-menu__button').click();
@@ -145,7 +143,6 @@ test('TC-36: Lagrede skoler åpnet fra en lenke → «Tilbake til skolene» gir 
 
 test('TC-37 (F32): Meny → English → Tilbake gir listen, Tilbake igjen gir start', async ({ page }, testInfo) => {
     test.skip(!phone(testInfo), '«Meny» is the phone header; a computer has the menus in the header');
-    test.fixme(testInfo.project.name === 'iphone', WEBKIT_STATE);
     await openStartWithList(page);
     await page.locator('.site-menu__button').click();
     await page.locator('#siteMenu a[hreflang="en"]').click();
@@ -168,4 +165,15 @@ test('Filterpanelet lukkes med Tilbake og listen blir stående', async ({ page }
     await expect(page.locator('#filterPanel')).toBeHidden();
     await expect(resultsTitle(page)).toHaveText(title);
     await expect.poll(() => screen(page)).toBe('list');
+});
+
+test('Fra «For foreldre» (#for-foreldre): søk gir «#liste», Tilbake gir start', async ({ page }) => {
+    await prepare(page);
+    await page.goto('/#for-foreldre');
+    await expect(startHint(page)).toBeVisible();
+    await searchAddress(page);
+    expect(new URL(page.url()).hash).toBe('#liste');
+    await page.goBack();
+    await expect(startHint(page)).toBeVisible();
+    await expect.poll(() => screen(page)).toBe('start');
 });

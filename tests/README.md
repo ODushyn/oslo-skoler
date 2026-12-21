@@ -33,9 +33,9 @@ npx playwright test -g "TC-31"            # one test
 - `playwright.config.mjs` starts `dev_server.py` on port 8020 (or uses one already running there).
 - `e2e/helpers.mjs`: the address search (Kartverket) answers with one fixed address, map tiles are not
   fetched, and the analytics question is answered «no» beforehand. The tests need the CDN scripts.
-- Three steps are `fixme` on the iPhone: when Back loads the front page again, Playwright's WebKit gives
-  `history.state` as null (Chromium keeps it), so the page cannot tell which step it was. Real Safari usually
-  keeps the page in its back-forward cache; check these on an iPhone (round 6 in `manual/README.md`).
+- When Back loads the front page again, WebKit gives `history.state` as null (Chromium keeps it). The page
+  then finds its step in the link (`#liste` on the list, `?lagrede=1` on the saved schools, nothing on the
+  start) and the list's view in `sessionStorage`; the iPhone tests cover this.
 - On a failure: `npx playwright show-trace test-results/<test>/trace.zip` shows each step.
 
 CI (`.github/workflows/ci.yml`) runs all three on every push and pull request, and the browser tests in their own job. The nightly refresh
