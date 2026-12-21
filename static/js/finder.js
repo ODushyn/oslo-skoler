@@ -201,17 +201,23 @@ const Finder = (() => {
     function stampView() {
         if (!screensReady) return;
         clearTimeout(stampTimer);
-        stampTimer = setTimeout(() => {
-            if (history.state && history.state.screen === 'list' && screenNow() === 'list') {
-                history.replaceState({ ...history.state, view: viewNow() }, '');
-            }
-        }, 500);
+        stampTimer = setTimeout(stampViewNow, 500);
+    }
+    // At once, before a panel adds its step on top (the filters here, «Meny» and «Visning» in layout.js, which
+    // sends skolekartet:step): the list's step must have its view, or Back from a page opened from the panel
+    // finds a step without one when the list was shown less than half a second before
+    function stampViewNow() {
+        clearTimeout(stampTimer);
+        if (screensReady && history.state && history.state.screen === 'list' && screenNow() === 'list') {
+            history.replaceState({ ...history.state, view: viewNow() }, '');
+        }
     }
     function quietly(change) {
         screenQuiet += 1;
         try { change(); } finally { screenQuiet -= 1; }
     }
     function bindScreens() {
+        document.addEventListener('skolekartet:step', stampViewNow);
         history.replaceState({ ...(history.state || {}), screen: screenNow() }, '');
         screensReady = true;
         window.addEventListener('popstate', event => {
@@ -570,6 +576,7 @@ const Finder = (() => {
         el('filterToggleSticky').setAttribute('aria-expanded', String(open));
         if (open && !dialog.open) {
             dialog.showModal();
+            stampViewNow();
             history.pushState({ ...(history.state || {}), filterPanel: true }, '');
         } else if (!open && dialog.open) {
             dialog.close();

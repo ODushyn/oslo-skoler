@@ -1,0 +1,11 @@
+{
+  "name": "skolekartet-tests",
+  "private": true,
+  "description": "Browser tests for the site (Playwright). The site itself needs no build or packages.",
+  "scripts": {
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.1"
+  }
+}
