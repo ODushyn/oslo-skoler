@@ -174,6 +174,67 @@ const Finder = (() => {
             el('resultsTitle').focus({ preventScroll: true });
             document.querySelector('.results').scrollIntoView({ block: 'start' });
         }));
+        bindScreens();
+    }
+
+    // ── Screens and the browser's back button ────────────────────────────
+    // The start, the list and the saved schools look like screens of their own (on phones most of all), and the back
+    // button or gesture steps between them instead of leaving the site. Moving to another screen adds a step to the
+    // browser's history; everything else (the address, filters, sort, the map) changes the current step, so back
+    // does not walk through every change. A step keeps only which screen it is: the address is never in the URL.
+    let screensReady = false;
+    let screenQuiet = 0;   // while one screen change calls another (the saved schools leave the start), one step
+    const screenNow = () => (state.savedOnly ? 'saved' : atStart ? 'start' : 'list');
+    function stepTo(screen) {
+        if (!screensReady || screenQuiet) return;
+        const current = history.state && history.state.screen;
+        if (current === screen) return;
+        if (current) {
+            history.replaceState({ ...history.state, view: viewNow() }, '');
+            history.pushState({ screen, pushed: true }, '', location.href);
+        }
+        else history.replaceState({ ...(history.state || {}), screen }, '');
+    }
+    // The list's step keeps its view while it changes, a moment after the last change (Safari allows about 100
+    // history changes in 30 seconds), so back and forward over a reload find the same search
+    let stampTimer = null;
+    function stampView() {
+        if (!screensReady) return;
+        clearTimeout(stampTimer);
+        stampTimer = setTimeout(() => {
+            if (history.state && history.state.screen === 'list' && screenNow() === 'list') {
+                history.replaceState({ ...history.state, view: viewNow() }, '');
+            }
+        }, 500);
+    }
+    function quietly(change) {
+        screenQuiet += 1;
+        try { change(); } finally { screenQuiet -= 1; }
+    }
+    function bindScreens() {
+        history.replaceState({ ...(history.state || {}), screen: screenNow() }, '');
+        screensReady = true;
+        window.addEventListener('popstate', event => {
+            const screen = event.state && event.state.screen;
+            if (!screen || screen === screenNow()) return;   // the filter panel's own step, or the same screen
+            quietly(() => {
+                if (screen === 'saved') {
+                    state.shared = null;
+                    setSavedOnly(true);
+                } else if (state.savedOnly) {
+                    showFromSaved(screen);
+                } else if (screen === 'start') {
+                    setStart(true);
+                } else {
+                    leaveStart();
+                    el('resultsTitle').focus({ preventScroll: true });
+                }
+                // The page was loaded again since this step (back from another page, a reload): its search with it
+                const view = event.state.view;
+                const label = address => (address && address.label) || '';
+                if (screen === 'list' && view && label(view.address) !== label(state.address)) restoreView(view);
+            });
+        });
     }
 
     // ── Start (Figma F0): before a search the list and the map are hidden ─────
@@ -188,6 +249,7 @@ const Finder = (() => {
 
     function leaveStart() {
         if (!atStart) return;
+        stepTo('list');
         setStart(false);
         map.invalidateSize();
         // Mainland Norway (all schools would include Svalbard and zoom out too far); the map column is narrower than the window
@@ -201,9 +263,9 @@ const Finder = (() => {
     const VIEW_KEY = 'skolekartet.kart';
     const RETURN_KEY = 'skolekartet.tilbake';
 
-    function saveView() {
+    function viewNow() {
         const center = map.getCenter();
-        const view = {
+        return {
             center: [center.lat, center.lng],
             zoom: map.getZoom(),
             shown: state.shown,
@@ -217,7 +279,14 @@ const Finder = (() => {
             // Wide screens: the list scrolls on its own (fitResults)
             listScroll: document.querySelector('.results-list').scrollTop
         };
+    }
+
+    // Kept for this tab twice: the last view (sessionStorage, for «Tilbake» on a school page) and the view of this
+    // step in the history (history.state, so back and forward over a reload find the search of that step)
+    function saveView() {
+        const view = viewNow();
         try { sessionStorage.setItem(VIEW_KEY, JSON.stringify(view)); } catch (_) { /* storage blocked */ }
+        if (history.state && history.state.screen) history.replaceState({ ...history.state, view }, '');
     }
 
     // The saved view, when the visitor came back with "Tilbake" or the browser's back button
@@ -228,7 +297,9 @@ const Finder = (() => {
             // address is kept in this tab only, never in the link)
             const back = sessionStorage.getItem(RETURN_KEY) || (navigation && ['back_forward', 'reload'].includes(navigation.type));
             sessionStorage.removeItem(RETURN_KEY);
-            const view = back && JSON.parse(sessionStorage.getItem(VIEW_KEY) || 'null');
+            // A step that was the start stays the start (reloaded, or come back to with the back button)
+            if (history.state && history.state.screen === 'start') return null;
+            const view = back && ((history.state && history.state.view) || JSON.parse(sessionStorage.getItem(VIEW_KEY) || 'null'));
             return view && Array.isArray(view.center) && typeof view.zoom === 'number' ? view : null;
         } catch (_) {
             return null;
@@ -831,7 +902,8 @@ const Finder = (() => {
     function setSavedOnly(on) {
         if (on) {
             savedFrom = savedFrom || (atStart ? 'start' : 'list');
-            leaveStart();
+            stepTo('saved');
+            quietly(leaveStart);
         }
         announceList = true;
         state.savedOnly = on;
@@ -851,15 +923,25 @@ const Finder = (() => {
         writeUrlState();
     }
 
-    // Back from the saved schools to where they were opened from
+    // Back from the saved schools to where they were opened from: a step back in the history when this page added
+    // the step (popstate then shows that screen), else (a shared list opened from a link) the screen is changed here
     function leaveSaved() {
-        const from = savedFrom;
+        if (history.state && history.state.screen === 'saved' && history.state.pushed) {
+            history.back();
+            return;
+        }
+        showFromSaved(savedFrom === 'start' ? 'start' : 'list', true);
+        history.replaceState({ ...(history.state || {}), screen: screenNow() }, '');
+    }
+
+    function showFromSaved(to, focusSearch = false) {
         state.shared = null;
         savedFrom = null;
         setSavedOnly(false);
-        if (from === 'start') {
+        if (to === 'start') {
             setStart(true);
-            el('addressSearch') ? el('addressSearch').focus() : window.scrollTo(0, 0);
+            // Not with the back gesture: the phone's keyboard would open
+            if (focusSearch && el('addressSearch')) el('addressSearch').focus(); else window.scrollTo(0, 0);
         } else {
             el('resultsTitle').focus({ preventScroll: true });
             document.querySelector('.results').scrollIntoView({ block: 'start' });
@@ -1432,6 +1514,7 @@ const Finder = (() => {
         }
         updateStatus();
         el('schoolList').innerHTML = visible.map((e, i) => schoolCard(e, ref, i)).join('');
+        stampView();
         // The first list replaces the loading placeholders
         el('schoolList').removeAttribute('aria-busy');
         if (el('listLoading')) el('listLoading').remove();
