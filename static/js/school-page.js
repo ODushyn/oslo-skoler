@@ -332,6 +332,10 @@
                     <summary>${t('Aktiviteter og anlegg')}</summary>
                     <div id="aktiviteterContent"><p class="ds-paragraph" data-size="sm">${t('Henter…')}</p></div>
                 </details>
+                <details class="ds-details more-about__item icon-block" data-variant="default" id="fritid" hidden>
+                    <summary>${t('Fritid i nærheten')}</summary>
+                    <div id="fritidContent"></div>
+                </details>
                 <details class="ds-details more-about__item icon-block" data-variant="default" id="mat">
                     <summary>${t('Mat')}</summary>
                     <div id="matContent"><p class="ds-paragraph" data-size="sm">${t('Henter…')}</p></div>
@@ -395,6 +399,11 @@
     showRegister(school, unit, details);
     renderNextSchool(details);
     document.getElementById('aktiviteterContent').innerHTML = aktiviteterHtml(details);
+    const leisure = fritidHtml(details);
+    if (leisure) {
+        document.getElementById('fritidContent').innerHTML = leisure;
+        document.getElementById('fritid').hidden = false;
+    }
     document.getElementById('matContent').innerHTML = matHtml(details);
 
     // Small icon link to where the figures come from
@@ -1096,6 +1105,52 @@
 
     function distanceText(metres) {
         return metres < 1000 ? `${metres} m` : `${formatDecimal(Math.round(metres / 100) / 10)} km`;
+    }
+
+    // «Fritid i nærheten» (fritid.py): playgrounds, library, park, youth club, skatepark and ice rink from
+    // OpenStreetMap, and the clubs registered in the school's postnummer (Brønnøysundregistrene). Names and links
+    // only; a club's address is where it is registered, so it is never shown.
+    function fritidHtml(details) {
+        const leisure = details.fritid;
+        if (!leisure) return '';
+        const places = leisure.places || {};
+        const away = place => t('{distance} i luftlinje fra skolen', { distance: distanceText(place.distance) });
+        const tiles = [];
+        const play = places.lekeplass;
+        if (play) {
+            tiles.push({ icon: icon('child'), href: play.osm,
+                label: play.count > 1 ? t('{count} lekeplasser innen 400 m', { count: play.count }) : t('Lekeplass i nærheten'),
+                text: play.count > 1 ? t('Nærmeste: {distance}', { distance: distanceText(play.distance) }) : away(play) });
+        }
+        const named = (kind, iconName, label, fallback) => {
+            const place = places[kind];
+            if (!place) return;
+            tiles.push({ icon: icon(iconName), href: place.osm, text: away(place),
+                         label: place.name ? t(label, { name: escapeHtml(place.name) }) : t(fallback) });
+        };
+        named('bibliotek', 'openBook', 'Nærmeste bibliotek: {name}', 'Bibliotek');
+        named('park', 'sun', 'Park: {name}', 'Park');
+        named('fritidsklubb', 'house', 'Fritidsklubb: {name}', 'Fritidsklubb');
+        named('skatepark', 'locationPin', 'Skatepark: {name}', 'Skatepark');
+        named('skoytebane', 'locationPin', 'Skøytebane: {name}', 'Skøytebane');
+
+        const sources = [];
+        if (leisure.places) sources.push(t('OpenStreetMap (ODbL), kartdata fra {date}', { date: date(leisure.fetched) }));
+        let clubs = '';
+        const lag = leisure.lag;
+        if (lag && lag.clubs.length) {
+            const kind = { idrett: t('idrett'), kultur: t('kultur'), 'barn og unge': t('barn og unge') };
+            const shown = lag.clubs.slice(0, 15);
+            clubs = `<h3 class="ds-heading fritid-lag__title" data-size="2xs">${t('Lag og foreninger registrert i postnummer {code}', { code: escapeHtml(lag.postnummer) })}</h3>
+                <ul class="fritid-lag">${shown.map(club => `<li><a class="ds-link" href="${escapeHtml(safeUrl(club.url || `https://virksomhet.brreg.no/nb/oppslag/enheter/${club.orgnr}`))}" target="_blank" rel="noopener">${escapeHtml(titleCase(club.name))}</a>
+                    <span class="fritid-lag__kind">${kind[club.category] || ''}</span></li>`).join('')}</ul>
+                ${lag.clubs.length > shown.length ? `<p class="ds-paragraph" data-size="sm">${t('og {count} til', { count: lag.clubs.length - shown.length })}</p>` : ''}
+                <p class="ds-paragraph" data-size="sm">${t('Adressen er der laget er registrert, ikke alltid der aktivitetene er. Spør laget om tilbud for barn.')}</p>`;
+            sources.push(t('Frivillighetsregisteret og Enhetsregisteret (Brønnøysundregistrene, NLOD), hentet {date}', { date: date(lag.fetched) }));
+        }
+        if (!tiles.length && !clubs) return '';
+        return `${tiles.length ? tilesHtml(tiles) : ''}${clubs}
+            <p class="ds-paragraph school-page__sources section-source" data-size="xs">${t('Kilde:')} ${sources.join('; ')}.</p>`;
     }
 
     function aktiviteterHtml(details) {

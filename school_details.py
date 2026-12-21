@@ -20,6 +20,7 @@ Inputs (run these first, all cached in cached-data/):
     python velkomst.py --refresh             # Oslo kommune's mottaks- and alfabetiseringsgrupper
     python ungdomsskole_oslo.py --refresh    # which ungdomsskole each Oslo barneskole leads to
     python anlegg.py --refresh               # pool, football pitch and hall near the school (OpenStreetMap)
+    python fritid.py --osm --lag             # playgrounds, library, park … near the school; clubs in its postnummer
     python school_links.py --devices         # links about læringsbrett on the school's front page
     python aks_mat.py --refresh              # food facts from the AKS "Mat" page (Oslo)
     python school_site.py --refresh          # SFO, food, leksehjelp, kurs, ferie links from every school website
@@ -42,6 +43,7 @@ import gsi
 import photos
 import school_links
 import school_site
+import fritid
 import photo_search
 import ungdomsskole_oslo
 import velkomst
@@ -88,6 +90,8 @@ def main():
     next_school = ungdomsskole_oslo.load_cache()
     # The OpenStreetMap extract is large; without its cache the files are written without 'anlegg'
     facilities = anlegg.Finder(anlegg.load_cache()) if anlegg.CACHE_FILE.exists() else None
+    # Playgrounds, library, park … (OpenStreetMap) and clubs in the postnummer (Brønnøysund), see fritid.py
+    leisure = fritid.load()
     indicators = elevundersokelsen.load_indicators()
     devices = school_links.load_devices()
     aks_food = aks_mat.load_cache()
@@ -163,6 +167,7 @@ def main():
                             'source': next_school['source'], 'fetched': next_school['fetched']}
                            if orgnr in feeders else None,
             'anlegg': facilities.for_school(*positions[orgnr]) if facilities and orgnr in positions else None,
+            'fritid': fritid.for_school(orgnr, *(positions.get(orgnr) or (None, None)), leisure),
             'elevundersokelsen': elevundersokelsen.indicators_for(indicators, orgnr),
             'gsi': gsi.history_for(gsi_cache, orgnr, kommune_of.get(orgnr)),
             'devices': {'links': devices['schools'][orgnr], 'fetched': devices['fetched']}

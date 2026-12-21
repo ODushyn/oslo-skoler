@@ -6130,3 +6130,9 @@ fieldset.ui-choices { min-width: 0; margin: 0; padding: 0; border: 0; }
 /* The two answers of the consent banner sit close together */
 .analyse-banner__actions { gap: var(--ds-size-1); }
 .analyse-banner__actions > .ds-button { margin: 0; }
+
+/* «Fritid i nærheten» on the school page (fritid.py): the clubs as a plain list, the kind after the name */
+.fritid-lag__title.ds-heading { margin: var(--ds-size-5) 0 var(--ds-size-2); }
+.fritid-lag { display: grid; gap: var(--ds-size-1); margin: 0 0 var(--ds-size-3); padding: 0; list-style: none; }
+.fritid-lag li { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--ds-size-2); }
+.fritid-lag__kind { font-size: var(--sk-text-xs); color: var(--ds-color-neutral-text-subtle); }
