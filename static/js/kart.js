@@ -92,7 +92,14 @@
     });
     let baseName = 'openfreemap';
     let baseLayer = BASE_MAPS[baseName]().addTo(map);
+    // The link keeps where the map is, so it can be shared. Not while a searched address or «Din posisjon» is
+    // shown: the centre would then be the person's address (personvern: never in links). The hash is dropped instead.
+    let privatePlace = false;
     map.on('moveend', () => {
+        if (privatePlace) {
+            if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+            return;
+        }
         const c = map.getCenter();
         history.replaceState(history.state, '', `#${c.lat.toFixed(5)},${c.lng.toFixed(5)},${map.getZoom()}`);
     });
@@ -368,6 +375,7 @@
     const ordered = (query, local, places) => (/\d/.test(query) ? [...places, ...local] : [...local, ...places]);
 
     function clearSearchResult() {
+        privatePlace = false;
         if (searchMarker) searchMarker.remove();
         searchMarker = null;
         if (postalLayer) postalLayer.remove();
@@ -417,6 +425,7 @@
             } else map.setView([item.lat, item.lng], 14);
             marker.openPopup();
         } else {
+            privatePlace = true;
             map.setView([item.lat, item.lng], 17);
             showAddress(item, placeMarker(item.lat, item.lng));
         }
@@ -695,6 +704,7 @@
             const krets = kretser.kretser.find(k => insideRings(item.lng, item.lat, k.rings));
             item.kommune = krets ? krets.kommune : bydeler.bydeler.some(b => insideRings(item.lng, item.lat, b.rings)) ? 'Oslo' : '';
             clearSearchResult();
+            privatePlace = true;
             map.setView([item.lat, item.lng], 16);
             showAddress(item, placeMarker(item.lat, item.lng));
         }, () => showHint(t('Fikk ikke tilgang til posisjonen din. Sjekk at nettleseren har lov til å bruke den.'), '', { done: false }),

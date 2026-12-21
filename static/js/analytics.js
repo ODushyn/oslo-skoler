@@ -1,7 +1,7 @@
 // Google Analytics 4 (G-HHMNN59GDS), on the home page, only after the visitor says yes.
 // Until then nothing is loaded from Google and no cookies are set. The answer is kept in this browser
 // (localStorage, key skolekartet.analyse: "ja" or "nei"), so the banner is not asked again. Changed on
-// personvern.html («Endre valg»). The gtag snippet is a file, not an inline script (no inline scripts in the CSP).
+// personvern.html («Endre valg», static/js/analyse-valg.js). The gtag snippet is a file, not an inline script (no inline scripts in the CSP).
 (function () {
     const GA_ID = 'G-HHMNN59GDS';
     const KEY = 'skolekartet.analyse';
@@ -67,10 +67,4 @@
         else banner();
     }
 
-    // personvern.html: «Endre valg for statistikk» forgets the answer and asks again on the next visit
-    document.addEventListener('click', event => {
-        if (!event.target.closest('[data-analyse-reset]')) return;
-        write(null);
-        location.reload();
-    });
 })();

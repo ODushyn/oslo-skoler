@@ -41,13 +41,14 @@
     <!-- Header (shared, see static/js/layout.js) -->
     <div id="site-header"></div>
     <script src="static/js/layout.js?v=57"></script>
+    <script defer src="static/js/analyse-valg.js?v=1"></script>
 
     <main id="main" tabindex="-1" class="page">
         <div class="site-container page__container">
             <a class="ds-button page__back" data-variant="tertiary" data-size="sm" href="./" data-back>Tilbake</a>
             <article class="page__content">
             <h1 class="ds-heading" data-size="md">Personvern</h1>
-            <p class="ds-paragraph school-page__sources section-source" data-size="xs">Sist oppdatert 16. november 2026.</p>
+            <p class="ds-paragraph school-page__sources section-source" data-size="xs">Sist oppdatert 21. desember 2026.</p>
             <p class="ds-paragraph">Skolekartet er en informasjonstjeneste. Vi samler ikke inn opplysninger om deg, med to unntak: besøksstatistikk fra Google Analytics på forsiden og tilbakemeldinger du selv velger å sende. Vi har ingen innlogging. Google Analytics setter informasjonskapsler (cookies).</p>
             <h2 class="ds-heading" data-size="xs">Hvem har ansvaret?</h2>
             <p class="ds-paragraph">Skolekartet er et privat, ikke-kommersielt prosjekt og har ansvaret for opplysningene som beskrives her. Spørsmål om personvern, eller ønske om å få slettet en tilbakemelding, kan sendes via <a class="ds-link" href="tilbakemelding">tilbakemeldingsskjemaet</a>.</p>
@@ -67,6 +68,7 @@
             <p class="ds-paragraph">Forsiden (kartet med søket) bruker Google Analytics (Google Ireland Limited) med målings-ID G-HHMNN59GDS for å telle besøk. Google Analytics setter informasjonskapsler i nettleseren din og sender opplysninger om besøket til Google: adressen til siden, nettleser, enhet, omtrentlig sted og IP-adressen din. Google kan overføre opplysningene til USA. Vi bruker tallene bare til å se hvor mange som bruker Skolekartet og hvordan. Du kan blokkere informasjonskapslene i nettleseren din, eller slette dem ved å slette nettstedsdata.</p>
             <p class="ds-paragraph">Google Analytics brukes bare hvis du sier ja i banneret på forsiden. Uten ja lastes ingenting fra Google. Valget ditt lagres i nettleseren og spørres ikke igjen.</p>
             <button type="button" class="ds-button" data-variant="secondary" data-size="sm" data-analyse-reset>Endre valg for statistikk</button>
+            <p class="ds-paragraph" data-size="sm" id="analyseStatus" role="status" hidden></p>
 
             <h2 class="ds-heading" data-size="xs">Lagring på enheten din</h2>
             <p class="ds-paragraph">Skolekartet lagrer det som trengs for funksjoner du selv bruker. I tillegg setter Google Analytics informasjonskapsler på forsiden, men bare hvis du har sagt ja. Du kan slette alt ved å slette nettstedsdata i nettleseren.</p>
@@ -77,8 +79,11 @@
                     <tr><td><code>skolekartet.lagrede</code><br>localStorage</td><td>Skoler du selv lagrer med bokmerket («Lagre til senere»)</td><td>Til du fjerner skolene eller sletter nettstedsdata</td></tr>
                     <tr><td><code>skolekartet-lang</code><br>localStorage</td><td>Språket du har valgt</td><td>Til du velger et annet språk eller sletter nettstedsdata</td></tr>
                     <tr><td><code>skolekartet.tema</code><br>localStorage</td><td>Temaet du har valgt</td><td>Til du velger noe annet eller sletter nettstedsdata</td></tr>
+                    <tr><td><code>skolekartet.visning</code><br>localStorage</td><td>Tekststørrelse, kontrast og andre visningsvalg du har gjort</td><td>Til du velger noe annet eller sletter nettstedsdata</td></tr>
+                    <tr><td><code>skolekartet.sammenlign</code><br>localStorage</td><td>Om sammenligningen vises som kort eller liste</td><td>Til du velger noe annet eller sletter nettstedsdata</td></tr>
+                    <tr><td><code>skolekartet.analyse</code><br>localStorage</td><td>Om du har sagt ja eller nei til besøksstatistikk</td><td>Til du endrer valget eller sletter nettstedsdata</td></tr>
                     <tr><td><code>skolekartet-adresse</code><br>sessionStorage</td><td>Adressen eller posisjonen du søkte på, for gangtid på skolesiden</td><td>Til fanen lukkes</td></tr>
-                    <tr><td><code>skolekartet.kart, skolekartet.tilbake</code><br>sessionStorage</td><td>Kartet og listen slik de var, når du går tilbake fra en skoleside</td><td>Til fanen lukkes</td></tr>
+                    <tr><td><code>skolekartet.kart, skolekartet.tilbake, skolekartet.kartApen</code><br>sessionStorage</td><td>Kartet og listen slik de var, når du går tilbake fra en skoleside</td><td>Til fanen lukkes</td></tr>
                     <tr><td><code>skolekartet.feedback.…</code><br>sessionStorage</td><td>At du har svart på «Fant du det du lette etter?» på en side</td><td>Til fanen lukkes</td></tr>
                     <tr><td><code>_ga, _ga_HHMNN59GDS</code><br>cookie</td><td>Skiller besøkende fra hverandre i besøksstatistikken (Google Analytics, bare forsiden)</td><td>2 år</td></tr>
                     </tbody>
@@ -97,9 +102,8 @@
                 <li>Google Analytics (Google Ireland Limited): besøksstatistikk på forsiden</li>
                 <li>OpenFreeMap: bakgrunnskartet</li>
                 <li>jsDelivr og cdnjs: Designsystemet og kartbibliotekene</li>
-                <li>Kartverket: adressesøk, postnummerområder og kartlag på kartsiden</li>
+                <li>Kartverket: adressesøk, postnummerområder og kartlag på kartsiden, også grunnkretsene fra SSB</li>
                 <li>Entur: gangrute, bare koordinater</li>
-                <li>SSB: grunnkretser på kartsiden</li>
                 <li>Utdanningsdirektoratet: opplysninger fra skoleregisteret når du åpner en skoleside</li>
                 <li>Wikimedia Commons: bilder av skolene</li>
             </ul>
