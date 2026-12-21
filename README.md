@@ -338,6 +338,16 @@ school; nothing is read from page text or PDFs.
   `source-data/osm/`, ignored by git). Anleggsregisteret's open download is no longer updated, and the
   public Overpass servers ask bulk users to use an extract. Pitch and hall count within 150 m, the nearest
   named pool within 2 km. `python anlegg.py --refresh [--download]`.
+- `fritid.py` («Fritid i nærheten», a third fold under «Mer om skolen»):
+  - `python fritid.py --osm` reads the same OpenStreetMap extract for playgrounds (within 400 m, how many), the
+    nearest named library (3 km), park (1 km) and youth club (3 km), and skateparks (2 km) and ice rinks (3 km).
+    Cached in `cached-data/fritid-osm.json`.
+  - `python fritid.py --lag` takes the clubs in Frivillighetsregisteret with the categories Idrett, Kunst og
+    kultur and Barne- og ungdomsorganisasjoner, their postnummer from Enhetsregisteret (both Brønnøysund, NLOD,
+    open API), and the school's postnummer from its NSR page; a club registered in the school's postnummer is
+    listed by name with a link to its website or its Enhetsregisteret page. A club's address is often a board
+    member's, so the address is never shown and the page says so. Cached in `cached-data/fritid-lag.json` and
+    `cached-data/skole-postnummer.json` (about 20 minutes, 0.2 s between requests).
 - AKS tiles (Oslo) come from the AKS menu links in `cached-data/school-links.json` (titles with
   "lekse", "kurs"/"aktivitetstilbud", "ferie", "mat"/"meny", "skolemelk").
 - `python school_site.py --refresh` does the same for every school in Norway with a working website: from the front page and, where the menu has them, the SFO, SFO food and skolemat pages (at most five a school) it keeps only link titles and addresses (SFO/AKS, leksehjelp, kurs, ferie, skolemat, læringsbrett) and a few food facts (days a week, warm food). robots.txt is respected, with at least 2 seconds between requests to a website and a generic User-Agent. Pages are cached in `cached-data/site-pages/` (ignored by git), the result in `cached-data/school-site.json`; `--extract` reads the cached pages again without the network. `school_details.py` adds it as `site` to each school's detail file.
