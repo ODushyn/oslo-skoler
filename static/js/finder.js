@@ -217,6 +217,9 @@ const Finder = (() => {
         window.addEventListener('popstate', event => {
             const screen = event.state && event.state.screen;
             if (!screen || screen === screenNow()) return;   // the filter panel's own step, or the same screen
+            // The back gesture is no click or key on the page: what followed the last screen stops here
+            sayStatus = null;
+            keepView = null;
             quietly(() => {
                 if (screen === 'saved') {
                     state.shared = null;
@@ -225,14 +228,20 @@ const Finder = (() => {
                     showFromSaved(screen);
                 } else if (screen === 'start') {
                     setStart(true);
+                    el('listStatus').textContent = '';
                 } else {
                     leaveStart();
                     el('resultsTitle').focus({ preventScroll: true });
                 }
-                // The page was loaded again since this step (back from another page, a reload): its search with it
+                // The list as this step left it (the map, how many were open, the scroll), also when the page was
+                // loaded again since; the saved schools move the map, so the list is not built from the map as it is
                 const view = event.state.view;
-                const label = address => (address && address.label) || '';
-                if (screen === 'list' && view && label(view.address) !== label(state.address)) restoreView(view);
+                if (screen === 'list') {
+                    announceList = true;   // screen readers hear the list they came back to
+                    if (view && Array.isArray(view.center)) restoreView(view);
+                    else refreshList();
+                    keepView = null;
+                }
             });
         });
     }
@@ -319,7 +328,8 @@ const Finder = (() => {
     }
 
     function restoreView(view) {
-        if (view.address && typeof view.address.lat === 'number') selectAddress(view.address);
+        const sameAddress = Boolean(view.address && state.address && view.address.label === state.address.label);
+        if (view.address && typeof view.address.lat === 'number' && !sameAddress) selectAddress(view.address);
         if (view.sort && view.sort !== state.sort) {
             state.sort = view.sort;
             showSort(view.sort);
@@ -1442,7 +1452,8 @@ const Finder = (() => {
 
     // The status says the count once; drawn again while the page settles, it is corrected, not repeated
     function updateStatus() {
-        if (!sayStatus) return;
+        // The start has no list to speak of (the hidden list is empty there)
+        if (!sayStatus || atStart) return;
         const text = sayStatus();
         if (el('listStatus').textContent !== text) el('listStatus').textContent = text;
     }

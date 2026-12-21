@@ -227,12 +227,6 @@
         }
     }, true);
     window.addEventListener('popstate', () => {
-        if (leavingTo) {
-            const href = leavingTo;
-            leavingTo = null;
-            location.assign(href);
-            return;
-        }
         PANELS.forEach(id => {
             const panel = document.getElementById(id);
             if (panel && panel.matches(':popover-open') && panelStep() !== id) panel.hidePopover();
@@ -243,9 +237,11 @@
         const panel = link && link.closest(PANELS.map(id => `#${id}`).join(','));
         if (!panel || panelStep() !== panel.id || link.target || event.defaultPrevented
             || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        // The new page takes the place of the panel's step: Back from it returns to the page under the panel.
+        // (Back first and then the link makes Chrome replace the page under the panel, so Back skips it.)
         event.preventDefault();
         leavingTo = link.href;
-        history.back();
+        location.replace(link.href);
     });
 
     // Dialogs and confirmations (Figma section I), on every page
