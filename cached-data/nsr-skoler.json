@@ -4005,7 +4005,7 @@
 "navn": "Susendal oppvekstsenter avd skole",
 "fulltNavn": "Susendal oppvekstsenter avd skole",
 "kommunenummer": "1826",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": true,
 "privat": false,
 "offentlig": true
@@ -32765,7 +32765,7 @@
 "navn": "Wang Toppidrett Trondheim AS",
 "fulltNavn": "Wang Toppidrett Trondheim AS",
 "kommunenummer": "0301",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -32775,7 +32775,7 @@
 "navn": "Norges Toppidrettsgymnas Trondheim AS",
 "fulltNavn": "Norges Toppidrettsgymnas Trondheim AS",
 "kommunenummer": "3201",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -32795,7 +32795,7 @@
 "navn": "Tana Golfsimulator AS",
 "fulltNavn": "Tana Golfsimulator AS",
 "kommunenummer": "5628",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -32835,7 +32835,7 @@
 "navn": "Blå Kors Divisjon Opplæring AS",
 "fulltNavn": "Blå Kors Divisjon Opplæring AS",
 "kommunenummer": "0301",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -32975,7 +32975,7 @@
 "navn": "Ingebretsen Consulting",
 "fulltNavn": "Ingebretsen Consulting",
 "kommunenummer": "3209",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -33055,7 +33055,7 @@
 "navn": "Treningskompasset AS",
 "fulltNavn": "Treningskompasset AS",
 "kommunenummer": "3214",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -33125,7 +33125,7 @@
 "navn": "Happy Human AS",
 "fulltNavn": "Happy Human AS",
 "kommunenummer": "4626",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -33395,7 +33395,7 @@
 "navn": "Norwegian Technical Inspection Academy AS",
 "fulltNavn": "Norwegian Technical Inspection Academy AS",
 "kommunenummer": "1124",
-"aktiv": false,
+"aktiv": true,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -33505,7 +33505,7 @@
 "navn": "Hopp Coaching AS",
 "fulltNavn": "Hopp Coaching AS",
 "kommunenummer": "3203",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -33525,7 +33525,7 @@
 "navn": "Pink Labyrinth AS",
 "fulltNavn": "Pink Labyrinth AS",
 "kommunenummer": "4601",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -33825,7 +33825,7 @@
 "navn": "L&L Guiding Ans",
 "fulltNavn": "L&L Guiding Ans",
 "kommunenummer": "0301",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -33895,7 +33895,7 @@
 "navn": "Nordic Yoga AS",
 "fulltNavn": "Nordic Yoga AS",
 "kommunenummer": "5001",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -33915,7 +33915,7 @@
 "navn": "Panoramagutta AS",
 "fulltNavn": "Panoramagutta AS",
 "kommunenummer": "3301",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -33995,7 +33995,7 @@
 "navn": "Fan Invest AS",
 "fulltNavn": "Fan Invest AS",
 "kommunenummer": "4601",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -35274,7 +35274,7 @@
 "orgnr": "935156335",
 "navn": "Granum Coaching AS",
 "fulltNavn": "Granum Coaching AS",
-"kommunenummer": "3413",
+"kommunenummer": "5035",
 "aktiv": true,
 "grunnskole": false,
 "privat": true,
@@ -73675,7 +73675,7 @@
 "navn": "Varntresk oppvekstsenter avd skole",
 "fulltNavn": "Varntresk oppvekstsenter avd skole",
 "kommunenummer": "1826",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": true,
 "privat": false,
 "offentlig": true
