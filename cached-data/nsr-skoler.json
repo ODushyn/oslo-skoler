@@ -11654,7 +11654,7 @@
 "orgnr": "913014871",
 "navn": "Marielas Fitness AS",
 "fulltNavn": "Marielas Fitness AS",
-"kommunenummer": "3214",
+"kommunenummer": "1824",
 "aktiv": true,
 "grunnskole": false,
 "privat": true,
@@ -34005,7 +34005,7 @@
 "navn": "Peskovic Aesthetics AS",
 "fulltNavn": "Peskovic Aesthetics AS",
 "kommunenummer": "0301",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -34215,7 +34215,7 @@
 "navn": "Mentalmomentum AS",
 "fulltNavn": "Mentalmomentum AS",
 "kommunenummer": "4204",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -34315,7 +34315,7 @@
 "navn": "Performance Plus AS",
 "fulltNavn": "Performance Plus AS",
 "kommunenummer": "4204",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -34445,7 +34445,7 @@
 "navn": "Westerly Sailing AS",
 "fulltNavn": "Westerly Sailing AS",
 "kommunenummer": "4601",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -34515,7 +34515,7 @@
 "navn": "Trainme AS",
 "fulltNavn": "Trainme AS",
 "kommunenummer": "5503",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -34535,7 +34535,7 @@
 "navn": "Vestlandet luftsportssenter AS",
 "fulltNavn": "Vestlandet luftsportssenter AS",
 "kommunenummer": "4621",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -34545,7 +34545,7 @@
 "navn": "Layline AS",
 "fulltNavn": "Layline AS",
 "kommunenummer": "3911",
-"aktiv": true,
+"aktiv": false,
 "grunnskole": false,
 "privat": true,
 "offentlig": false
@@ -38589,6 +38589,16 @@
 "grunnskole": false,
 "privat": false,
 "offentlig": true
+},
+{
+"orgnr": "939158138",
+"navn": "Framgrep AS",
+"fulltNavn": "Framgrep AS",
+"kommunenummer": "1122",
+"aktiv": true,
+"grunnskole": false,
+"privat": true,
+"offentlig": false
 },
 {
 "orgnr": "970963847",
@@ -92572,8 +92582,8 @@
 },
 {
 "orgnr": "987769963",
-"navn": "Voksenopplæringen",
-"fulltNavn": "Voksenopplæringen",
+"navn": "Sirdal kommune voksenopplæring",
+"fulltNavn": "Sirdal kommune voksenopplæring",
 "kommunenummer": "4228",
 "aktiv": true,
 "grunnskole": false,
