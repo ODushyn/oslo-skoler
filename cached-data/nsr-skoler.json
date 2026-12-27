@@ -38601,6 +38601,26 @@
 "offentlig": false
 },
 {
+"orgnr": "939168028",
+"navn": "Thenorexp AS",
+"fulltNavn": "Thenorexp AS",
+"kommunenummer": "0301",
+"aktiv": true,
+"grunnskole": false,
+"privat": true,
+"offentlig": false
+},
+{
+"orgnr": "939168060",
+"navn": "Our Space Da",
+"fulltNavn": "Our Space Da",
+"kommunenummer": "3107",
+"aktiv": true,
+"grunnskole": false,
+"privat": true,
+"offentlig": false
+},
+{
 "orgnr": "970963847",
 "navn": "Nord-Østerdal videregående skole",
 "fulltNavn": "Nord-Østerdal videregående skole",
