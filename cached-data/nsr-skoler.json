@@ -38621,6 +38621,26 @@
 "offentlig": false
 },
 {
+"orgnr": "939174540",
+"navn": "Høyskolen Kristiania AS",
+"fulltNavn": "Høyskolen Kristiania AS",
+"kommunenummer": "0301",
+"aktiv": true,
+"grunnskole": false,
+"privat": true,
+"offentlig": false
+},
+{
+"orgnr": "939176853",
+"navn": "Hagen skole",
+"fulltNavn": "Hagen skole",
+"kommunenummer": "3232",
+"aktiv": true,
+"grunnskole": true,
+"privat": false,
+"offentlig": true
+},
+{
 "orgnr": "970963847",
 "navn": "Nord-Østerdal videregående skole",
 "fulltNavn": "Nord-Østerdal videregående skole",
